@@ -1,0 +1,50 @@
+[
+  {
+    "operationId": "refund-101",
+    "type": "policy_decided",
+    "outcome": "Allow",
+    "requestedAmountMinor": 2500
+  },
+  {
+    "operationId": "refund-101",
+    "type": "payment_recorded",
+    "amountMinor": 2500,
+    "reference": "SIM-refund-101"
+  },
+  {
+    "operationId": "refund-102",
+    "type": "policy_decided",
+    "outcome": "Escalate",
+    "requestedAmountMinor": 90000
+  },
+  {
+    "operationId": "refund-102",
+    "type": "review_decided",
+    "decision": "approve",
+    "reviewer": "demo-manager",
+    "amountMinor": 60000
+  },
+  {
+    "operationId": "refund-102",
+    "type": "payment_recorded",
+    "amountMinor": 60000,
+    "reference": "SIM-refund-102"
+  },
+  {
+    "operationId": "refund-103",
+    "type": "policy_decided",
+    "outcome": "Escalate",
+    "requestedAmountMinor": 75000
+  },
+  {
+    "operationId": "refund-103",
+    "type": "review_decided",
+    "decision": "deny",
+    "reviewer": "demo-manager"
+  },
+  {
+    "operationId": "refund-102",
+    "type": "request_replayed",
+    "status": "paid"
+  }
+]

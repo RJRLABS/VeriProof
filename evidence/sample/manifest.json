@@ -1,0 +1,7 @@
+{
+  "format": "veriproof-refund-workshop-v1",
+  "sha256": {
+    "events.json": "94198925cb20f3ea72c1e80c779982dc6b32b5bfaac52884731b071b7e232bb4",
+    "ledger.json": "dd86b396c09c8b963658208a040ede38c2f26cd1089ddda6df0e0058cb3c14b9"
+  }
+}

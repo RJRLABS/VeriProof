@@ -1,0 +1,16 @@
+[
+  {
+    "operationId": "refund-101",
+    "orderId": "order-101",
+    "currency": "USD",
+    "amountMinor": 2500,
+    "reference": "SIM-refund-101"
+  },
+  {
+    "operationId": "refund-102",
+    "orderId": "order-102",
+    "currency": "USD",
+    "amountMinor": 60000,
+    "reference": "SIM-refund-102"
+  }
+]
