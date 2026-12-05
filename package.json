@@ -1,0 +1,13 @@
+{
+  "name": "veriproof-customer-workshop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "workshop": "node workshops/refund-approval/run.mjs",
+    "verify:evidence": "node evidence/verify.mjs",
+    "test": "node --test"
+  }
+}
