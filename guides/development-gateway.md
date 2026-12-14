@@ -18,8 +18,12 @@ Use this checklist to evaluate your own synthetic refund tool in a Development e
 | --- | --- | --- |
 | Routine | Request $25. Confirm **Allow**. | One $25 payment and its receipt. |
 | Denial | Request $750. Confirm **Escalate** and have the reviewer deny it. | Zero payments before and after denial. |
-| Original-amount approval | Request $900. Confirm **Escalate** and have the reviewer approve the held call. | Zero payments while pending, then one $900 payment and its receipt. |
-| Replay | Once the approval completes, resubmit the exact $900 request with the same operation ID. | One $900 payment in total for that operation. Record the replay response and look up the original receipt. |
+| Original-amount approval | Request $900. Confirm **Escalate**, save the review handle, and have the reviewer approve the held call. Resume from the handle after approval. | Zero payments while pending and after approval until resume, then one $900 payment and its receipt. |
+| Replay | After resume records the payment, resubmit the exact $900 request with the same operation ID and `Idempotency-Key`. | One $900 payment in total. Record the Gateway response and look up the original receipt in the ledger. |
+
+For the original-amount approval, expect HTTP `409` with `mcp_review_required`. Save `requestId`, `statusUrl`, `resumeUrl`, and `expiresAt`. Poll `statusUrl` with `GET` and backoff. Use the same Gateway origin and application authentication for both URLs. Check the ledger before resuming, then send an empty `POST` to `resumeUrl` once the status is `review_approved`. Stop on `not_authorized`, `expired`, or `closed`. See [Handle an MCP tool review](https://docs.veriproof.app/customer-portal/gateway-mcp/#handle-an-mcp-tool-review).
+
+A replay can return HTTP `409`. If `mcp_request_replayed` includes a review handle, check its status. If `mcp_request_already_dispatched` is returned, look up the original operation and receipt in the provider ledger. Reconcile any conflict without a handle against the provider record before considering another submission.
 
 When the provider exposes a request counter, record it before and after review and replay. Use it to establish whether the Gateway sent another call. Use the payment ledger to establish whether a second write occurred. If the client loses a reply, look up the operation before any retry.
 
