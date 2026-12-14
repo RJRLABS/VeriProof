@@ -7,12 +7,14 @@ VeriProof checks proposed AI agent actions against your organization's rules, ro
 | Practice reviewing a proposed determination | Run the [Copilot Studio workshop](workshops/copilot-studio/README.md). Follow fictional prior authorization requests through policy, review, and the application record. |
 | Test an approved change and a replay | Run the [refund workshop](workshops/refund-approval/README.md). Change the policy and check how often the ledger records a payment. Prefer the browser? Open the [refund simulator](https://veriproof.app/simulators/refund-support/). |
 | Verify an evidence sample | Follow the [signed refund evidence exercise](evidence/README.md). Verify the files and reconcile the timeline with the ledger. |
-| Run a real VeriProof policy test from Copilot Studio | Use [your own Copilot Studio agent](guides/copilot-studio-sandbox.md#test-a-policy-in-your-own-agent) to run a draft rule and inspect its test results. |
+| Test a draft rule from Copilot Studio | Use [your own Copilot Studio agent](guides/copilot-studio-sandbox.md#test-a-policy-in-your-own-agent) to inspect the results returned by VeriProof's draft testing tools. |
 | Check a proposal with a Copilot Studio custom connector | Follow the [sandbox REST lab](guides/copilot-studio-rest-policy-lab.md) to match a runtime decision to its session. |
 | Record a runtime decision or evaluate an integration | Start with the [LangGraph tutorial](https://docs.veriproof.app/training/developer/govern-a-real-agent), the [Development Gateway checklist](guides/development-gateway.md), or the [Copilot Studio protected-write checklist](guides/copilot-studio-sandbox.md#check-a-protected-write). |
 | Find training for my role | Open the [Learning Center](https://learn.veriproof.app/learn) or read about [VeriProof Certification](https://learn.veriproof.app/certification). |
 
 ## Quick start
+
+Download or clone this repository once to get both the offline Copilot Studio workshop and the files for the REST lab. If you started with the Learning Center's starter ZIP, use the full repository for the REST lab. The connector definition, connection settings, and request helper are in `guides/`.
 
 1. On GitHub, select **Code > Download ZIP** and extract the archive. If you use Git, run `git clone https://github.com/RJRLABS/VeriProof.git` instead.
 2. Open a terminal in the extracted or cloned folder that contains `package.json`.
