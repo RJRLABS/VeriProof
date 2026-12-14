@@ -2,7 +2,7 @@
 
 In a sandbox, ask your own Copilot Studio agent to check two fictional payment proposals. Inspect the response from VeriProof and open the matching policy decision in the portal. This exercise calls the live evaluator and can open a Human Review case. It includes no payment tool and sends no payments.
 
-On December 14, 2026, we imported these files with Power Platform CLI 1.43.6 and confirmed the connector appeared in a Developer environment. The next checks are creating a connection and running both requests from test chat.
+In our December 14, 2026 test, the connector appeared in Copilot Studio and accepted both credentials in masked fields. Microsoft confirmed the connection. Saving the agent required a current authoring license.
 
 ## Get the lab files
 
@@ -15,6 +15,15 @@ node prepare-policy-lab.mjs vps_0123456789abcdef0123456789abcdef
 ```
 
 You should see `QS-40` and `payment_amount` set to `40`. Use your own Session ID for the live check.
+
+## Save a blank agent first
+
+Check authoring access before you create a key. A maker can see existing agents and connect a tool even when their license has expired.
+
+1. Open [Copilot Studio](https://copilotstudio.microsoft.com/) with your work or school account. Select the approved Developer or sandbox environment.
+2. Choose **Agents → New agent**. If Home shows **Explore what else is possible with agents**, choose **Agent** under **Build with standard orchestration**. Some versions show **Other ways to build** or **Create blank agent**.
+3. Name the draft `VeriProof REST policy lab`. Enter “Check fictional payment proposals only” as its instructions and select **Save** or **Create**. Confirm the saved draft reopens from **Agents**. Keep it unpublished.
+4. If Studio can’t check your license, select **Try again**. If saving fails, check [Microsoft trial eligibility](https://go.microsoft.com/fwlink/?LinkId=2107702) or ask your Microsoft administrator to confirm an active Copilot Studio authoring license and maker permissions in that environment. Retry saving before you continue.
 
 ## Before you start
 
@@ -64,8 +73,8 @@ Hosted runtime requests require the two separate credential headers `X-API-Key` 
    pac connector list --environment SANDBOX_ENVIRONMENT_GUID
    ```
 
-3. Create a blank agent in the same environment. If the Copilot Studio home page shows **Other ways to build**, select it to reach the standard agent experience. In that experience, select **Agents → Create blank agent**, name it `VeriProof REST policy lab`, and select **Create**. Keep generative orchestration enabled so you can inspect tool activity. Use only the built-in test panel for this draft. [Access the standard experience](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/switch-experiences), [Create a blank agent](https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-first-bot?tabs=webApp).
-4. In the draft, select **Tools → Add a tool → Connector**. Search for **VeriProof sandbox policy lab** and select **Evaluate a fictional payment proposal**. If it doesn't appear, verify the environment, the connector's sharing permissions, and your organization's data policy. [Add an existing custom connector](https://learn.microsoft.com/en-us/training/modules/take-action-external-systems-connector-rest-api-tools-copilot-studio/3-add-connector-tools).
+3. Reopen the saved lab draft. Keep generative orchestration enabled so you can inspect tool activity. Use only the built-in test panel for this draft. [Access the standard experience](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/switch-experiences), [Create a blank agent](https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-first-bot?tabs=webApp).
+4. In the draft, select **Tools → Add tools → Connectors**. Some editors show **Add a tool → Connector**. Search for **VeriProof sandbox policy lab** and select **Evaluate a fictional payment proposal**. If it doesn't appear, verify the environment, the connector's sharing permissions, and your organization's data policy. [Add an existing custom connector](https://learn.microsoft.com/en-us/training/modules/take-action-external-systems-connector-rest-api-tools-copilot-studio/3-add-connector-tools).
 5. Select **Create new connection** or select the dedicated connection you already created for this lab. For a new connection, enter the last segment of the issued lab key in **Development application key segment** and the middle segment in **Development Azure Functions key segment**. If either field is missing, stop and check the imported connector before entering a key. Keep both credentials in the connection fields and out of agent inputs and chat. Select **Create** or **Submit**, as shown, then **Add and configure**. [Configure connector authentication](https://learn.microsoft.com/en-us/training/modules/take-action-external-systems-connector-rest-api-tools-copilot-studio/4-configure-connector-authentication).
 6. In the tool's **Details → Additional details**, keep **Credentials to use** set to **End user credentials**. Set **Ask the end user before running** to **Yes** and save the tool. In this lab, you're both the maker and the tester. The connection invokes VeriProof as the Development application. The assigned reviewer and anyone opening the portal link use their own VeriProof user identities. [Tool settings](https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent).
 7. In **Overview**, save these instructions for the draft agent.
