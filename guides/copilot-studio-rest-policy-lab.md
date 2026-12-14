@@ -18,9 +18,17 @@ Open **Applications → Config → Keys → API key** for the lab application. C
 
 **Test the review rule.** Ask a Governance Engineer to create the rule and a Developer to confirm the field. Have an administrator check **Settings → Human review and escalation → Application setup** for this application and environment. Agree on a reviewer who can close the test. If **Policy → Rules** offers **Open Members** instead of a rule editor, switch to your Governance Engineer role or ask the assigned engineer to complete step 2.
 
+### Set up the review case
+
+Skip this section for the 40-unit check alone.
+
+1. In **Application setup**, type the lab application name into **Application**. The first result can be a different application. Check its name and Development environment.
+2. Open **Review profiles and routing → New profile**. Name it **Fictional payment review** and confirm the key is `fictional-payment-review`. Keep **Approval** and leave the optional instructions blank. Select **Create draft**, **Check profile**, then **Turn on profile**. Check for **Active**.
+3. Open **Setup checks**. If there are no eligible reviewers, use **Assign reviewer access** to give your test reviewer access to this application. Return to **Review profiles and routing**, choose that person under **Named reviewer** and save. Verify the signed callback under **Callback and test** before proceeding.
+
 ## Prepare the two cases
 
-1. Follow [Send the first session in the Python quickstart](https://docs.veriproof.app/getting-started/quickstart/#send-the-first-session). Before adding the lab rule, run `python quickstart.py 40` and `python quickstart.py 140`. The quickstart writes only temporary local test receipts. Open both resulting sessions in the Development application's **Sessions** tab. Keep the exact session IDs next to `QS-40` and `QS-140` and note the application ID from the portal. Wait until the two sessions are visible before sending the REST requests.
+1. Follow [Send the first session in the Python quickstart](https://docs.veriproof.app/getting-started/quickstart/#send-the-first-session). Run `python quickstart.py 40`. If you plan to test review, also run `python quickstart.py 140` before adding the rule. The quickstart writes only temporary local test receipts. Open the resulting sessions in the Development application's **Sessions** tab. Keep each session ID next to its case reference and note the application ID from the portal. Wait until each session is visible before sending the REST requests.
 2. Follow [Create the test rule](https://docs.veriproof.app/getting-started/quickstart/#create-the-test-rule) to confirm `payment_amount` and scope a before-action rule to `payment.create`. In the quickstart, replace **Deny** with **Escalate** above `100` in both the rule and its test. Confirm that the review goes to your test reviewer. Save two policy tests with expected results of **Allow** for `40` and **Escalate** for `140`. Check readiness and enforce the test rule for this Development application. If the review setup blocks enforcement, leave the rule unenforced, exercise only `QS-40`, and record the blocker. A Shadow result does not qualify as an Escalate from the live rule.
 
 ## Connect the lab tool
@@ -56,7 +64,15 @@ Hosted runtime requests require the two separate credential headers `X-API-Key` 
 
 Open **Test** to show the **Test your agent** panel. From its menu (`…`), turn on **Show activity map when testing**. If prompted for a connection, use the lab connection. You can check the selected connection under **Manage connections** in the same menu. [Test your agent](https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-test-bot), [Review agent activity](https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-review-activity).
 
-If you have Node.js, run the optional [request helper](prepare-policy-lab.mjs) from the `guides` directory. Replace the placeholders with the two distinct SDK session IDs, each starting with `vps_`. The helper prints both complete JSON bodies with new identifiers. It runs locally without credentials or network access. Save the bodies for the replay check.
+From the `guides` folder, use [the request helper](prepare-policy-lab.mjs) with Node.js 22 or later. Replace each placeholder with the Session ID from the matching quickstart run.
+
+For just the 40-unit check, this command works offline.
+
+```sh
+node prepare-policy-lab.mjs QS_40_SESSION_ID
+```
+
+For both cases, use the same terminal and hosted Development key (`VERIPROOF_API_KEY`) as the Python quickstart. The helper reads the active approval profile from VeriProof and builds the review details for 140 units. It prints two requests without credentials. Keep the original output for replay.
 
 ```sh
 node prepare-policy-lab.mjs QS_40_SESSION_ID QS_140_SESSION_ID
@@ -64,7 +80,7 @@ node prepare-policy-lab.mjs QS_40_SESSION_ID QS_140_SESSION_ID
 
 Select **Start new test session** before each case and paste only that case's request. Confirm only when the case reference, amount, session ID, and correlation ID match. Complete the tool's confirmation if it appears separately.
 
-To prepare the requests by hand, use the body below with your `QS-40` session ID and a new identifier for this run in place of `RUN_ID`. Keep the identifier short and use letters, digits, or hyphens. For the second request, use the `QS-140` session ID, change both `QS-40` values to `QS-140`, change all three amount values to `140`, and change both `-allow` suffixes to `-escalate`.
+For a manual 40-unit check, replace the session ID and both copies of `RUN_ID` below. Use the same new identifier in both places. For 140 units, use the complete second request from the helper. Changing the amount alone leaves out the facts the reviewer needs.
 
 ```json
 {

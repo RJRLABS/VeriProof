@@ -51,7 +51,8 @@
         "sessionId": { "type": "string", "description": "Exact ID of the matching synthetic session already visible in the portal.", "minLength": 1, "maxLength": 128 },
         "decisionCorrelationId": { "type": "string", "description": "Exact new correlation ID supplied by the maker. Reuse only for an identical retry.", "minLength": 1, "maxLength": 128 },
         "invocationId": { "type": "string", "description": "Exact lab invocation ID supplied by the maker.", "minLength": 1, "maxLength": 128 },
-        "snapshot": { "$ref": "#/definitions/FictionalPaymentSnapshot" }
+        "snapshot": { "$ref": "#/definitions/FictionalPaymentSnapshot" },
+        "humanReviewContext": { "$ref": "#/definitions/LabHumanReviewContext" }
       }
     },
     "FictionalPaymentSnapshot": {
@@ -84,6 +85,81 @@
         "payment_amount": { "type": "integer", "enum": [40, 140], "description": "Confirmed amount used by policy. It must equal input.amount." }
       }
     },
+    "LabHumanReviewContext": {
+      "type": "object",
+      "description": "Use the request prepared for the active lab approval profile. Keep its values and digests unchanged.",
+      "additionalProperties": false,
+      "required": ["interactionRequest"],
+      "properties": {
+        "interactionRequest": { "$ref": "#/definitions/LabApprovalRequest" }
+      }
+    },
+    "LabApprovalRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["interactionRequestId", "profileKey", "profileVersion", "profileDigest", "requestDigest", "fields", "contextProjection", "permittedOutcomes", "resumeMode", "editableScopeDigest", "protectedPayloadDigest"],
+      "properties": {
+        "interactionRequestId": { "$ref": "#/definitions/ReviewIdentifier" },
+        "profileKey": { "$ref": "#/definitions/ReviewIdentifier" },
+        "profileVersion": { "type": "integer", "format": "int64", "minimum": 1 },
+        "profileDigest": { "$ref": "#/definitions/ReviewDigest" },
+        "requestDigest": { "$ref": "#/definitions/ReviewDigest" },
+        "fields": { "$ref": "#/definitions/EmptyReviewItems" },
+        "contextProjection": { "$ref": "#/definitions/LabReviewProjection" },
+        "permittedOutcomes": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["approved", "rejected"] },
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true
+        },
+        "resumeMode": { "type": "string", "enum": ["continue_original"] },
+        "editableScopeDigest": { "$ref": "#/definitions/ReviewDigest" },
+        "protectedPayloadDigest": { "$ref": "#/definitions/ReviewDigest" }
+      }
+    },
+    "LabReviewProjection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contextDigest", "executionSummary", "proposedActionSummary", "facts", "evidenceReferences", "truncated", "unavailableData"],
+      "properties": {
+        "contextDigest": { "$ref": "#/definitions/ReviewDigest" },
+        "executionSummary": { "type": "string", "minLength": 1, "maxLength": 2048 },
+        "proposedActionSummary": { "type": "string", "minLength": 1, "maxLength": 2048 },
+        "facts": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/LabReviewFact" },
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "evidenceReferences": { "$ref": "#/definitions/EmptyReviewItems" },
+        "truncated": { "type": "boolean", "enum": [false] },
+        "unavailableData": { "$ref": "#/definitions/EmptyReviewItems" }
+      }
+    },
+    "LabReviewFact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "label", "value", "source", "classification"],
+      "properties": {
+        "key": { "type": "string", "enum": ["payment_amount"] },
+        "label": { "type": "string", "minLength": 1, "maxLength": 2048 },
+        "value": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "value"],
+          "properties": {
+            "kind": { "type": "string", "enum": ["integer"] },
+            "value": { "type": "integer", "enum": [40, 140], "description": "Match the amount in the confirmed payment proposal." }
+          }
+        },
+        "source": { "type": "string", "enum": ["application_provided"] },
+        "classification": { "type": "string", "enum": ["internal"] }
+      }
+    },
+    "ReviewIdentifier": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[A-Za-z0-9._:-]+$" },
+    "ReviewDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "EmptyReviewItems": { "type": "array", "items": { "type": "object" }, "maxItems": 0 },
     "EvaluationResult": {
       "type": "object",
       "properties": {
