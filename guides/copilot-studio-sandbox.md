@@ -9,11 +9,11 @@ Use your own Copilot Studio agent to run real VeriProof draft tests. You'll comp
 
 ## Test a policy in your own agent
 
-1. Create a dedicated policy assistant. Paste the **Policy drafting assistant** block from the [editable instructions](../workshops/copilot-studio/agent-instructions.md#policy-drafting-assistant), then [connect the VeriProof MCP server](https://docs.veriproof.app/agent-integrations/copilot-studio/). Enable `get_policy_authoring_context`, `compose_policy_rule_draft`, `validate_rule_draft`, and `test_rule_draft`. If you plan to save your work, also enable `save_rule_draft`.
+1. Create a dedicated policy assistant. Paste the **Policy drafting assistant** block from the [editable instructions](../workshops/copilot-studio/agent-instructions.md#policy-drafting-assistant), then [connect the VeriProof MCP server](https://docs.veriproof.app/agent-integrations/copilot-studio/). Enable `get_my_context`, `get_policy_authoring_context`, `compose_policy_rule_draft`, and `test_rule_draft`. If you plan to save your work, also enable `save_rule_draft`.
 2. In the test chat, give the agent your Development application ID and ask it to discover the policy contexts. Select **Recorded application activity**. Confirm that the returned facts include **Number of recorded application steps** (`input.session.step_count`).
 3. Give the agent the prompt below. This example uses a platform-supplied field, so it needs no application-specific mapping.
 
-   > Draft a rule for this Development application that denies when the recorded step count is at least 10 or missing. Use “Step count is missing or at least 10.” as the reason. Test 9 steps, exactly 10 steps, and a missing step count. Run the draft tests and keep the draft unsaved.
+   > For VeriProof application [APPLICATION ID], draft Workshop step limit in Recorded application activity. Allow only when the confirmed recorded step count is less than 10. Use “The step count must be present and below 10.” as the denial message. Test 9 steps (allow), 10 steps (deny), and an omitted step count (deny). Rerun the same three cases with test_rule_draft and report each actual result. Leave it unsaved.
 
 4. Open tool activity in the test chat. Inspect the response to `test_rule_draft` and compare each result with the table. Check the inputs too. For the missing case, the field should be omitted.
 
@@ -46,7 +46,7 @@ Record the current package and policy version, tested application, synthetic rec
 | Deny | The agent shows the reason. The record stays unchanged and the evidence shows the policy decision. |
 | Allow | The application records the permitted change once. Match its receipt to the evidence link. |
 | Escalate, if configured | The record stays unchanged while review is pending. After the assigned reviewer acts, check the review decision and the application’s outcome separately. |
-| Repeat the allowed request | Use the same operation identity and payload. Check that the application has one write and reconcile the receipt. |
+| Repeat the allowed request | Confirm the same card again. If the channel disables its button, repeat the same Submit call in a connector test with the same user and inputs. Do not call Review again. Check for one write and match its receipt. |
 
 Keep the record references and evidence in your approved test location. Use a trusted key from your deployment operator to [verify exported evidence](https://docs.veriproof.app/guides/blockchain-verification/). Compare that result with the actual record history.
 

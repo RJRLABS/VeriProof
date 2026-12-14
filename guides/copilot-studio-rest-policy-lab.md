@@ -2,13 +2,15 @@
 
 In a sandbox, ask your own Copilot Studio agent to check two fictional payment proposals. Inspect the response from VeriProof and open the matching policy decision in the portal. This exercise calls the live evaluator and can open a Human Review case. It includes no payment tool and sends no payments.
 
-The connector files were checked against the endpoint contract and Microsoft documentation. Import and execution in a Power Platform tenant are pending verification.
+On December 14, 2026, we imported these files with Power Platform CLI 1.43.6 and confirmed the connector appeared in a Developer environment. The next checks are creating a connection and running both requests from test chat.
 
 ## Before you start
 
 - Use an approved Power Platform sandbox with a standard Copilot Studio agent, maker access, and a data policy that permits your custom connector. Keep the agent in test chat and limit the connection to your own sandbox. [Microsoft guidance for adding tools](https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent).
-- Use a dedicated VeriProof **Development** application, your own user access to its sessions, and a short-lived application key that permits direct SDK runtime requests. A Developer evaluation can provide a place to set up the application. Confirm the runtime endpoint in **Set up SDK** and the portal address in your browser. The supplied connector targets hosted VeriProof. [Developer evaluation](https://veriproof.app/start/), [SDK setup](https://docs.veriproof.app/settings/sdk-quickstart/).
+- Use a dedicated VeriProof **Development** application, your own user access to its sessions, and a dedicated lab key that permits direct SDK runtime requests. A Developer evaluation can provide a place to set up the application. Confirm the runtime endpoint in **Set up SDK** and the portal address in your browser. The supplied connector targets hosted VeriProof. [Developer evaluation](https://veriproof.app/start/), [SDK setup](https://docs.veriproof.app/settings/sdk-quickstart/).
 - For the Escalate case, use an application with an active review profile, an eligible reviewer assigned to your test routing, and an already tested and active **Application (SDK)** callback for the same Development environment. If you have no such callback, run the Allow case and stop there. Rule readiness checks call out a missing profile or callback. [Review responsibilities](https://docs.veriproof.app/human-review/roles/), [Application callback setup](https://docs.veriproof.app/human-review/callback-operations/).
+
+Open **Applications → Config → Keys → API key** for the lab application. Confirm the Development environment before creating its key. If a key is restricted to a gateway, keep that restriction and use a separate lab application. For the Escalate case, check **Review & outcomes** with your administrator. Grant only the review access the test needs. [Manage keys and review access](https://docs.veriproof.app/settings/api-keys/).
 
 ## Prepare the two cases
 
@@ -19,12 +21,15 @@ The connector files were checked against the endpoint contract and Microsoft doc
 
 Hosted runtime requests require the two separate credential headers `X-API-Key` and `x-functions-key`. Microsoft's REST API tool wizard is in preview and documents a single API-key parameter. Use the custom connector so the second credential stays in the connection, outside the agent's available inputs. [VeriProof runtime authentication](https://docs.veriproof.app/api-reference/#runtime-authentication), [Microsoft REST API tool authentication](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-rest-api#provide-authentication-details).
 
-1. Install the Microsoft `paconn` tool, then save the [OpenAPI definition](copilot-studio-rest-policy.openapi.json) and [connector properties](copilot-studio-rest-policy.connector.json) in the same directory. The files contain no credentials. The properties file adds the Functions key header from a secure connection parameter. [Microsoft connector CLI](https://learn.microsoft.com/en-us/connectors/custom-connectors/paconn-cli), [Set HTTP Header policy](https://learn.microsoft.com/en-us/connectors/custom-connectors/policy-templates/setheader/setheader).
-2. From that directory, sign in and create the connector in your approved sandbox. Substitute the sandbox GUID for `SANDBOX_ENVIRONMENT_GUID`.
+1. Install the [Microsoft Power Platform CLI](https://learn.microsoft.com/en-us/power-platform/developer/cli/introduction). Save the [OpenAPI definition](copilot-studio-rest-policy.openapi.json) and [connector properties](copilot-studio-rest-policy.connector.json) in the same directory. The properties file uses a [header policy](https://learn.microsoft.com/en-us/connectors/custom-connectors/policy-templates/setheader/setheader) to supply the Functions key from the connection.
+2. From that directory, sign in to your approved sandbox. Substitute its environment ID for `SANDBOX_ENVIRONMENT_GUID`. Check the name and ID shown by `pac org who` before creating anything. If **VeriProof sandbox policy lab** already appears in the connector list, check with its owner before creating a second copy.
 
    ```sh
-   paconn login
-   paconn create -e SANDBOX_ENVIRONMENT_GUID --api-def copilot-studio-rest-policy.openapi.json --api-prop copilot-studio-rest-policy.connector.json
+   pac auth create --environment SANDBOX_ENVIRONMENT_GUID
+   pac org who
+   pac connector list --environment SANDBOX_ENVIRONMENT_GUID
+   pac connector create --environment SANDBOX_ENVIRONMENT_GUID --api-definition-file copilot-studio-rest-policy.openapi.json --api-properties-file copilot-studio-rest-policy.connector.json
+   pac connector list --environment SANDBOX_ENVIRONMENT_GUID
    ```
 
 3. In Copilot Studio, add **Evaluate a fictional payment proposal** from your custom connector and create its connection. Enter the last segment of the issued lab key in **Development application key segment** and the middle segment in **Development Azure Functions key segment**. Stop if both fields are unavailable or the environment blocks the connector. Keep credentials in those connection fields. The connector invokes VeriProof as the application; the reviewer and the person opening a portal link still use their own user identities.
@@ -79,4 +84,4 @@ The API's `evidenceReference` is an internal identifier. The portal link helps y
 
 ## Close the sandbox exercise
 
-Have the assigned reviewer choose **Do not allow this action** for the exact synthetic lab review and confirm it is closed. Check that neither the agent nor a continuation attempted a business action. Remove the test tool and connection, remove the custom connector you created if nothing else uses it, and revoke the lab key. Remove or disable the lab rule through your sandbox's change workflow and retain the test records according to your organization's policy. [Review and respond](https://docs.veriproof.app/human-review/reviewer-inbox/).
+Have the assigned reviewer choose **Do not allow this action** for the exact synthetic lab review and confirm it is closed. Check that neither the agent nor a continuation attempted a business action. Remove the test tool and connection, remove the custom connector you created if nothing else uses it, and choose **Revoke** for the dedicated lab key in **Config → Keys → API key**. Check that the key no longer appears as active. Remove or disable the lab rule through your sandbox's change workflow and retain the test records according to your organization's policy. [Review and respond](https://docs.veriproof.app/human-review/reviewer-inbox/).
