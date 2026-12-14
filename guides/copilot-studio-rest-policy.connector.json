@@ -1,0 +1,37 @@
+{
+  "properties": {
+    "capabilities": [],
+    "connectionParameters": {
+      "api_key": {
+        "type": "securestring",
+        "uiDefinition": {
+          "displayName": "Development application key segment",
+          "description": "Last segment of the lab application's directly usable runtime key.",
+          "tooltip": "Enter only the last segment in this connection field.",
+          "constraints": { "required": "true", "clearText": false, "tabIndex": 1 }
+        }
+      },
+      "functions_key": {
+        "type": "securestring",
+        "uiDefinition": {
+          "displayName": "Development Azure Functions key segment",
+          "description": "Middle segment of the lab application's directly usable runtime key.",
+          "tooltip": "Enter only the middle segment in this connection field.",
+          "constraints": { "required": "true", "clearText": false, "tabIndex": 2 }
+        }
+      }
+    },
+    "policyTemplateInstances": [
+      {
+        "title": "Send the Azure Functions key from the connection",
+        "templateId": "setheader",
+        "parameters": {
+          "x-ms-apimTemplateParameter.name": "x-functions-key",
+          "x-ms-apimTemplateParameter.value": "@connectionParameters('functions_key','')",
+          "x-ms-apimTemplateParameter.existsAction": "override",
+          "x-ms-apimTemplate-policySection": "Request"
+        }
+      }
+    ]
+  }
+}

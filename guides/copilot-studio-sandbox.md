@@ -1,6 +1,31 @@
 # Evaluate Copilot Studio in your sandbox
 
-Run the [local workshop](../workshops/copilot-studio/README.md) first. Use this checklist when you can test with an authorized VeriProof account and a Power Platform sandbox that uses fictional records. Ask the Administrator which application, users, and tools are in scope.
+Use your own Copilot Studio agent to run real VeriProof draft tests. You'll compare a request that passes with one at the rule boundary and one with a missing value. If you prefer to start offline, run the [local workshop](../workshops/copilot-studio/README.md) or [replay the protocol locally](../workshops/copilot-studio/README.md#replay-the-protocol-locally).
+
+## Before you begin
+
+- Use a VeriProof organization and a Development application. If you need an organization, [start the free 60-day Developer evaluation](https://veriproof.app/start). The signup account already holds Developer and Governance Engineer. In the portal, select **Work as > Developer**, create a Development application, and copy its application ID. Use the Governance Engineer role for policy authoring and check that it is the connection's default role.
+- Use a Copilot Studio sandbox in which you can create an agent, add an MCP tool with user authentication, and open the test chat. Enable generative orchestration for MCP tool selection. Use fictional records and confirm the allowed application, users, and tools with your Administrator.
+
+## Test a policy in your own agent
+
+1. Create a dedicated policy assistant. Paste the **Policy drafting assistant** block from the [editable instructions](../workshops/copilot-studio/agent-instructions.md#policy-drafting-assistant), then [connect the VeriProof MCP server](https://docs.veriproof.app/agent-integrations/copilot-studio/). Enable `get_policy_authoring_context`, `compose_policy_rule_draft`, `validate_rule_draft`, and `test_rule_draft`. If you plan to save your work, also enable `save_rule_draft`.
+2. In the test chat, give the agent your Development application ID and ask it to discover the policy contexts. Select **Recorded application activity**. Confirm that the returned facts include **Number of recorded application steps** (`input.session.step_count`).
+3. Give the agent the prompt below. This example uses a platform-supplied field, so it needs no application-specific mapping.
+
+   > Draft a rule for this Development application that denies when the recorded step count is at least 10 or missing. Use “Step count is missing or at least 10.” as the reason. Test 9 steps, exactly 10 steps, and a missing step count. Run the draft tests and keep the draft unsaved.
+
+4. Open tool activity in the test chat. Inspect the response to `test_rule_draft` and compare each result with the table. Check the inputs too. For the missing case, the field should be omitted.
+
+   | Recorded steps | Expected result |
+   | --- | --- |
+   | 9 | Allow |
+   | 10 | Deny |
+   | Missing | Deny |
+
+5. To keep the draft, explicitly confirm the save. Open the returned portal link and check the application and saved draft version. These results come from the draft test service. Saving creates a draft for review and leaves the active rules unchanged.
+
+For a **runtime decision with a session record**, use the [LangGraph refund workshop](https://docs.veriproof.app/training/developer/govern-a-real-agent). Its real SDK checks a synthetic payment function, and you can open the recorded decision by session ID. For a confirmed business result from your Copilot Studio agent, follow the protected-write path below.
 
 ## Start with a user-scoped connection
 
@@ -29,6 +54,9 @@ Keep the record references and evidence in your approved test location. Use a tr
 
 | Observation | Check |
 | --- | --- |
+| `unknown_policy_fact` | Check the context and use a field key returned for that application. For this exercise, select **Recorded application activity**. |
+| `policy_examples_required` | Provide the below-boundary, at-boundary, and missing-field cases. |
+| The agent describes a test without showing any tool call | Check generative orchestration, the signed-in connection, and whether the draft tools are enabled. Ask it to run `test_rule_draft` with the cases returned by the compose tool. |
 | The agent cannot find a known record | Compare its signed-in user, organization, and application scope with the VeriProof portal. |
 | A fictional request has no review entry | Check for an Escalate result and verify the application and reviewer assignment. A pending business request can exist before policy calls for review. |
 | The write cannot be confirmed | Look up the operation in the system that owns the record. Reconcile its status before sending any repeat. |

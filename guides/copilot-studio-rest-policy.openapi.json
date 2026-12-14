@@ -1,0 +1,101 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "VeriProof sandbox policy lab",
+    "description": "Checks a confirmed fictional payment proposal against the policy of a dedicated Development application. Never dispatches or completes a payment.",
+    "version": "1.0.0"
+  },
+  "host": "ingest.veriproof.app",
+  "basePath": "/",
+  "schemes": ["https"],
+  "consumes": ["application/json"],
+  "produces": ["application/json"],
+  "securityDefinitions": {
+    "api_key": { "type": "apiKey", "in": "header", "name": "X-API-Key" }
+  },
+  "security": [{ "api_key": [] }],
+  "paths": {
+    "/v2/policy/evaluations": {
+      "post": {
+        "summary": "Evaluate a fictional payment proposal",
+        "description": "Use only after the maker confirms one exact lab case. Return the policy verdict without taking any business action.",
+        "operationId": "EvaluateFictionalPaymentProposal",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "description": "Copy the complete confirmed sandbox request. Never include credentials or customer data.",
+            "schema": { "$ref": "#/definitions/EvaluationRequest" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Evaluation result. Read the verdict and any review reference.",
+            "schema": { "$ref": "#/definitions/EvaluationResult" }
+          },
+          "default": { "description": "The evaluation could not be confirmed. Stop and inspect the tool activity." }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "EvaluationRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contractVersion", "snapshotProfile", "interventionPoint", "sessionId", "decisionCorrelationId", "invocationId", "snapshot"],
+      "properties": {
+        "contractVersion": { "type": "string", "enum": ["2.0"], "description": "VeriProof policy evaluation contract version." },
+        "snapshotProfile": { "type": "string", "enum": ["sdk-governed-action-v1"], "description": "Canonical SDK action snapshot profile." },
+        "interventionPoint": { "type": "string", "enum": ["input"], "description": "Check the proposed input before an action." },
+        "sessionId": { "type": "string", "description": "Exact ID of the matching synthetic session already visible in the portal.", "minLength": 1, "maxLength": 128 },
+        "decisionCorrelationId": { "type": "string", "description": "Exact new correlation ID supplied by the maker. Reuse only for an identical retry.", "minLength": 1, "maxLength": 128 },
+        "invocationId": { "type": "string", "description": "Exact lab invocation ID supplied by the maker.", "minLength": 1, "maxLength": 128 },
+        "snapshot": { "$ref": "#/definitions/FictionalPaymentSnapshot" }
+      }
+    },
+    "FictionalPaymentSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reference", "amount", "actionName", "input", "facts", "industry"],
+      "properties": {
+        "reference": { "type": "string", "enum": ["QS-40", "QS-140"], "description": "Fictional reference from the matching case. It must equal input.reference." },
+        "amount": { "type": "integer", "enum": [40, 140], "description": "Fictional amount from the matching case. It must equal input.amount." },
+        "actionName": { "type": "string", "enum": ["payment.create"], "description": "Action name from the SDK quickstart. Only the proposal is evaluated." },
+        "input": { "$ref": "#/definitions/FictionalPayment" },
+        "facts": { "$ref": "#/definitions/FictionalPaymentFacts" },
+        "industry": { "type": "object", "additionalProperties": false, "description": "Set to an empty object for this lab." }
+      }
+    },
+    "FictionalPayment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reference", "amount"],
+      "properties": {
+        "reference": { "type": "string", "enum": ["QS-40", "QS-140"], "description": "Fictional reference from the chosen case." },
+        "amount": { "type": "integer", "enum": [40, 140], "description": "Fictional amount from the chosen case." }
+      }
+    },
+    "FictionalPaymentFacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["payment_amount"],
+      "properties": {
+        "payment_amount": { "type": "integer", "enum": [40, 140], "description": "Confirmed amount used by policy. It must equal input.amount." }
+      }
+    },
+    "EvaluationResult": {
+      "type": "object",
+      "properties": {
+        "verdict": { "type": "string", "description": "Verdict returned by VeriProof." },
+        "reasonCode": { "type": "string", "description": "Machine-readable result code." },
+        "message": { "type": "string", "description": "Reason provided by VeriProof." },
+        "decisionId": { "type": "string", "description": "Persisted policy decision identifier, when returned." },
+        "decisionCorrelationId": { "type": "string", "description": "Identifier used to locate this decision within the session." },
+        "evidenceReference": { "type": "string", "description": "Internal evidence reference. It is not a portal URL." },
+        "reviewReference": { "type": "string", "description": "Human Review case identifier, when a review opens." },
+        "degraded": { "type": "boolean", "description": "Indicates a degraded evaluation. Stop if true." }
+      }
+    }
+  }
+}
