@@ -9,7 +9,18 @@ Use your own Copilot Studio agent to run real VeriProof draft tests. You'll comp
 
 ## Test a policy in your own agent
 
-1. Create a dedicated policy assistant. Paste the **Policy drafting assistant** block from the [editable instructions](../workshops/copilot-studio/agent-instructions.md#policy-drafting-assistant), then [connect the VeriProof MCP server](https://docs.veriproof.app/agent-integrations/copilot-studio/). Enable `get_my_context`, `get_policy_authoring_context`, `compose_policy_rule_draft`, and `test_rule_draft`. If you plan to save your work, also enable `save_rule_draft`.
+Enable these tools for the draft exercise.
+
+| Tool | Use |
+| --- | --- |
+| `get_my_context` | Check your default role and access to the application. |
+| `get_policy_authoring_context` | Discover the available contexts and read confirmed facts for the selected context. |
+| `compose_policy_rule_draft` | Prepare a draft and test cases using those facts. |
+| `test_rule_draft` | Rerun the exact cases and inspect each result. |
+
+Enable `save_rule_draft` only if you plan to save the tested draft after confirming it.
+
+1. Create a dedicated policy assistant. Paste the **Policy drafting assistant** block from the [editable instructions](../workshops/copilot-studio/agent-instructions.md#policy-drafting-assistant), then [connect the VeriProof MCP server](https://docs.veriproof.app/agent-integrations/copilot-studio/). Enable the tools listed above and use `get_my_context` to check the connected user and application scope.
 2. In the test chat, give the agent your Development application ID and ask it to discover the policy contexts. Select **Recorded application activity**. Confirm that the returned facts include **Number of recorded application steps** (`input.session.step_count`).
 3. Give the agent the prompt below. This example uses a platform-supplied field, so it needs no application-specific mapping.
 
@@ -25,7 +36,7 @@ Use your own Copilot Studio agent to run real VeriProof draft tests. You'll comp
 
 5. To keep the draft, explicitly confirm the save. Open the returned portal link and check the application and saved draft version. These results come from the draft test service. Saving creates a draft for review and leaves the active rules unchanged.
 
-For a **runtime decision with a session record**, use the [LangGraph refund workshop](https://docs.veriproof.app/training/developer/govern-a-real-agent). Its real SDK checks a synthetic payment function, and you can open the recorded decision by session ID. For a confirmed business result from your Copilot Studio agent, follow the protected-write path below.
+To inspect a **runtime decision with a session record** from Copilot Studio, follow the [REST policy lab](copilot-studio-rest-policy-lab.md). Its request helper builds the sample input. Copilot Studio sends the request to VeriProof and returns the decision. For a confirmed business result, follow the protected-write path below.
 
 ## Start with a user-scoped connection
 

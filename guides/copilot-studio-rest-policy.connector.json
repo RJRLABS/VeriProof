@@ -6,8 +6,8 @@
         "type": "securestring",
         "uiDefinition": {
           "displayName": "Development application key segment",
-          "description": "Last segment of the lab application's directly usable runtime key.",
-          "tooltip": "Enter only the last segment in this connection field.",
+          "description": "Third part of the lab key, which has three parts separated by periods.",
+          "tooltip": "Enter part 3 without the periods.",
           "constraints": { "required": "true", "clearText": false, "tabIndex": 1 }
         }
       },
@@ -15,8 +15,8 @@
         "type": "securestring",
         "uiDefinition": {
           "displayName": "Development Azure Functions key segment",
-          "description": "Middle segment of the lab application's directly usable runtime key.",
-          "tooltip": "Enter only the middle segment in this connection field.",
+          "description": "Second part of the lab key, which has three parts separated by periods.",
+          "tooltip": "Enter part 2 without the periods.",
           "constraints": { "required": "true", "clearText": false, "tabIndex": 2 }
         }
       }

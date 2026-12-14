@@ -6,7 +6,7 @@ In our December 14, 2026 test, the connector appeared in Copilot Studio and acce
 
 ## Get the lab files
 
-On the [repository home page](https://github.com/RJRLABS/VeriProof), select **Code → Download ZIP**. Extract the archive and open a terminal in `guides`. It contains the connector definition, connection settings and request helper.
+Use the full repository download for both the offline workshop and this lab. If you used the Learning Center's starter ZIP, get the full repository for this lab. On the [repository home page](https://github.com/RJRLABS/VeriProof), select **Code → Download ZIP**, or clone the repository. Open a terminal in `guides` to find the connector definition, connection settings, and request helper.
 
 To preview a request offline with Node.js 22 or later, run this command with the fictional session ID shown here.
 
@@ -14,7 +14,7 @@ To preview a request offline with Node.js 22 or later, run this command with the
 node prepare-policy-lab.mjs vps_0123456789abcdef0123456789abcdef
 ```
 
-You should see `QS-40` and `payment_amount` set to `40`. Use your own Session ID for the live check.
+This command runs offline and prints the request body only. The output shows case `QS-40` and `payment_amount` set to `40`. Use your own session ID when you run the request in Copilot Studio to obtain a decision.
 
 ## Save a blank agent first
 
@@ -27,7 +27,7 @@ Check authoring access before you create a key. A maker can see existing agents 
 
 ## Before you start
 
-- Use an approved Power Platform sandbox or Developer environment where you can create a Copilot Studio agent and use custom connectors. In Copilot Studio, select that environment. Use the same environment in the Power Apps maker portal and Power Platform CLI. Confirm your organization's data policy allows the connector's host. [Microsoft guidance for adding tools](https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent).
+- Use an approved Power Platform sandbox or Developer environment with a Dataverse database, Copilot Studio maker access, and permission to create custom connectors. Use the same environment in Copilot Studio, the Power Apps maker portal, and Power Platform CLI. Confirm your organization's data policy allows the connector's host. [Microsoft guidance for adding tools](https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent).
 - Use a dedicated VeriProof **Development** application, your own user access to its sessions, and a dedicated lab key that permits direct SDK runtime requests. A Developer evaluation can provide a place to set up the application. In **Set up SDK**, verify that the runtime origin matches the supplied connector's `https://ingest.veriproof.app`. If it differs, stop before entering a key and confirm the correct connector for your runtime. Note the customer portal origin from your browser for the decision links. [Developer evaluation](https://veriproof.app/start/), [SDK setup](https://docs.veriproof.app/settings/sdk-quickstart/).
 - For the Escalate case, use an application with an active review profile, an eligible reviewer assigned to your test routing, and an already tested and active **Application (SDK)** callback for the same Development environment. If you have no such callback, run the Allow case and stop there. Rule readiness checks call out a missing profile or callback. [Review responsibilities](https://docs.veriproof.app/human-review/roles/), [Application callback setup](https://docs.veriproof.app/human-review/callback-operations/).
 
@@ -63,19 +63,30 @@ Follow [Create the test rule](https://docs.veriproof.app/getting-started/quickst
 Hosted runtime requests require the two separate credential headers `X-API-Key` and `x-functions-key`. Microsoft's REST API tool wizard is in preview and documents a single API-key parameter. Use the custom connector so the second credential stays in the connection, outside the agent's available inputs. [VeriProof runtime authentication](https://docs.veriproof.app/api-reference/#runtime-authentication), [Microsoft REST API tool authentication](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-rest-api#provide-authentication-details).
 
 1. Install the [Microsoft Power Platform CLI](https://learn.microsoft.com/en-us/power-platform/developer/cli/introduction). Save the [OpenAPI definition](copilot-studio-rest-policy.openapi.json) and [connector properties](copilot-studio-rest-policy.connector.json) in the same directory. The properties file uses a [header policy](https://learn.microsoft.com/en-us/connectors/custom-connectors/policy-templates/setheader/setheader) to supply the Functions key from the connection.
-2. From that directory, sign in to your approved sandbox. Substitute its environment ID for `SANDBOX_ENVIRONMENT_GUID`. Check the name and ID shown by `pac org who` before creating anything. If **VeriProof sandbox policy lab** already appears in the connector list, check with its owner before creating a second copy.
+2. From that directory, sign in with the same work or school account you use in Copilot Studio and list the Dataverse environments you can access. [Power Platform CLI environment commands](https://learn.microsoft.com/en-us/power-platform/developer/cli/reference/env#pac-env-list).
 
    ```sh
-   pac auth create --environment SANDBOX_ENVIRONMENT_GUID
-   pac org who
+   pac auth create
+   pac env list
+   ```
+
+   Copy the **Environment ID** for the approved sandbox. If it is missing from the list, ask your administrator to confirm that the sandbox has Dataverse and that your account has access. Replace `SANDBOX_ENVIRONMENT_GUID` with that ID below. Check the name and ID from `pac env who`. If **VeriProof sandbox policy lab** already appears in the connector list, confirm with its owner which connector to use.
+
+   ```sh
+   pac env who --environment SANDBOX_ENVIRONMENT_GUID
    pac connector list --environment SANDBOX_ENVIRONMENT_GUID
+   ```
+
+   If this is the intended sandbox and you need a new connector, import it and confirm its name in the list.
+
+   ```sh
    pac connector create --environment SANDBOX_ENVIRONMENT_GUID --api-definition-file copilot-studio-rest-policy.openapi.json --api-properties-file copilot-studio-rest-policy.connector.json
    pac connector list --environment SANDBOX_ENVIRONMENT_GUID
    ```
 
 3. Reopen the saved lab draft. Keep generative orchestration enabled so you can inspect tool activity. Use only the built-in test panel for this draft. [Access the standard experience](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/switch-experiences), [Create a blank agent](https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-first-bot?tabs=webApp).
 4. In the draft, select **Tools → Add tools → Connectors**. Some editors show **Add a tool → Connector**. Search for **VeriProof sandbox policy lab** and select **Evaluate a fictional payment proposal**. If it doesn't appear, verify the environment, the connector's sharing permissions, and your organization's data policy. [Add an existing custom connector](https://learn.microsoft.com/en-us/training/modules/take-action-external-systems-connector-rest-api-tools-copilot-studio/3-add-connector-tools).
-5. Select **Create new connection** or select the dedicated connection you already created for this lab. For a new connection, enter the last segment of the issued lab key in **Development application key segment** and the middle segment in **Development Azure Functions key segment**. If either field is missing, stop and check the imported connector before entering a key. Keep both credentials in the connection fields and out of agent inputs and chat. Select **Create** or **Submit**, as shown, then **Add and configure**. [Configure connector authentication](https://learn.microsoft.com/en-us/training/modules/take-action-external-systems-connector-rest-api-tools-copilot-studio/4-configure-connector-authentication).
+5. Select **Create new connection** or use the dedicated connection you already created for this lab. The issued key has three parts separated by periods. Enter the third part in **Development application key segment** and the second part in **Development Azure Functions key segment**. Leave out the periods and keep both parts in the masked connection fields. If either field is missing, check the imported connector before entering a key. Select **Create** or **Submit**, as shown, then **Add and configure**. [Configure connector authentication](https://learn.microsoft.com/en-us/training/modules/take-action-external-systems-connector-rest-api-tools-copilot-studio/4-configure-connector-authentication).
 6. In the tool's **Details → Additional details**, keep **Credentials to use** set to **End user credentials**. Set **Ask the end user before running** to **Yes** and save the tool. In this lab, you're both the maker and the tester. The connection invokes VeriProof as the Development application. The assigned reviewer and anyone opening the portal link use their own VeriProof user identities. [Tool settings](https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent).
 7. In **Overview**, save these instructions for the draft agent.
 
@@ -93,13 +104,13 @@ Open **Test** to show the **Test your agent** panel. From its menu (`…`), turn
 
 From the `guides` folder, use [the request helper](prepare-policy-lab.mjs) with Node.js 22 or later. Replace each placeholder with the Session ID from the matching quickstart run.
 
-For just the 40-unit check, this command works offline.
+For just the 40-unit check, this command runs offline and prints the request body only.
 
 ```sh
 node prepare-policy-lab.mjs QS_40_SESSION_ID
 ```
 
-For both cases, use the same terminal and hosted Development key (`VERIPROOF_API_KEY`) as the Python quickstart. The helper reads the active approval profile from VeriProof and builds the review details for 140 units. It prints two requests without credentials. Keep the original output for replay.
+For both cases, use the same terminal and hosted Development key (`VERIPROOF_API_KEY`) as the Python quickstart. The helper reads the active approval profile from VeriProof and prints two request bodies without credentials. Keep the original output for replay. Copilot Studio test chat runs each request to obtain the decision.
 
 ```sh
 node prepare-policy-lab.mjs QS_40_SESSION_ID QS_140_SESSION_ID
