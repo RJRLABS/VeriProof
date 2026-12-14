@@ -1,0 +1,58 @@
+# Copilot Studio workshop starter
+
+Trace three fictional prior authorization proposals. Find what caused each one to stop, wait for a reviewer, or reach the application. Then build a Copilot Studio agent in your own sandbox and check what its signed-in user can access.
+
+## Run the offline exercise
+
+Install Node.js 22 or later. Open a terminal in this folder and run:
+
+```sh
+node exercise.mjs
+node --test exercise.test.mjs
+```
+
+The exercise runs from local files with an in-memory application record and simulated policy checks. It uses no accounts, network services, or package installs. The sample rules teach a software workflow. They provide no guidance for real care requests.
+
+1. Read the [practice prompts](practice-prompts.md) before you run the script. Predict which proposal creates a review.
+2. Compare the opening counts. Three requests await a determination. The review queue starts empty because the rules haven't routed any proposal to a person.
+3. Check the output for each proposal. Look for a rule result, a reviewer decision if required, and a receipt from the application. The default run records two writes, including the one that happens after the application resumes.
+4. Open [cases.json](cases.json). Change `specialtyMatches` to `true` for `workshop-02`, then run `node exercise.mjs workshop-02`. Compare the new result with the review case. Restore the value to `false` before rerunning the baseline tests.
+
+Every invocation starts with fresh records from `cases.json`. If Node can't find the script, check that your terminal is in the extracted folder. If a baseline test fails after editing a case, restore the original JSON from your download. The console output is a teaching trace. Use the connected and managed-package paths below to inspect real tool runs or collect qualification evidence.
+
+## Build a read-only agent in your sandbox
+
+Use an approved Power Platform sandbox, a deployed VeriProof sandbox with a synthetic application, and your own VeriProof account with access to that application. Ask your administrator to confirm Copilot Studio access, capacity, and the environment's data policy before adding the tool.
+
+1. In VeriProof, open **More tools → Agent tools → Connect**. Copy **MCP server URL** when the connection shows **Ready to connect**.
+2. Create a standard Copilot Studio agent in your sandbox. Under **Tools**, use **Add a tool → New tool → Model Context Protocol**. Enter your approved server URL and select **OAuth 2.0** with **Dynamic discovery**.
+3. Create or select your own signed-in connection and add it to the agent. Enable `get_my_context` for this exercise. Use the [evidence assistant instructions](agent-instructions.md#evidence-assistant) as a starting point.
+4. In the test chat, ask for your VeriProof role and accessible applications. Inspect the tool activity and compare the returned scope with your default role in VeriProof. Use a new test chat after changing tools or connections.
+
+If the tool fails to connect, check the Power Platform data policy and reconnect with your sandbox account. If an application is missing, compare the connected account, default role, and application grant with the portal. When finished, remove the practice tool and any test-only connection you created for it, or remove the unpublished practice agent. [VeriProof connection guide](https://docs.veriproof.app/agent-integrations/copilot-studio) · [Microsoft MCP setup](https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent)
+
+### Try a draft-only policy assistant
+
+Use a separate agent and an authorized policy author account with access to the sandbox application. Enable the six policy tools listed in the drafting guide and paste the [policy drafting instructions](agent-instructions.md#policy-drafting-assistant). Ask the agent to discover the available contexts, choose one, and provide one matching and one boundary example using a confirmed fact. Compare the deterministic results. Confirm a save only when you're ready to open the draft in **Policy workspace**. Leave approval and activation in that workspace. [VeriProof policy drafting guide](https://docs.veriproof.app/agent-integrations/copilot-studio-policy-drafting)
+
+## Verify a protected write in an approved sandbox
+
+The healthcare demonstration uses a dedicated custom connector. To build your own protected write, use the separate, industry-neutral managed record-update solutions. Direct MCP serves authorized VeriProof queries and policy drafting. The service that owns a business record checks authority and policy at the write boundary, submits the permitted change once, and retains the target receipt.
+
+1. Obtain the signed release bundle and verify it with the release verifier and an independently trusted certificate from an approved VeriProof channel. Run the package prerequisite checks and resolve blocking results. Have your Administrator confirm any item the prerequisite checker could not verify.
+2. Deploy the registered-action adapter with your action-owning service. Import the connector solution first, create the connection as your intended signed-in user, then import the agent solution and bind its connection reference. Check both flows and remove any other agent tool that can perform the same write.
+3. Record the deployment in **Agent tools → Agent portfolio**. Use synthetic records in the matching environment and test one stopped update and one allowed update. Compare each rule result and evidence link with the target record. The stopped case leaves the target unchanged. The allowed case returns the target receipt. Repeat the same confirmed submission and verify that only one target write occurred.
+4. Use the package's installation-state checker if sign-in or import fails. After testing, follow the package cleanup procedure for your test records and retain the evidence needed for qualification.
+
+[VeriProof protected actions guide](https://docs.veriproof.app/agent-integrations/copilot-studio-protected-actions) · [VeriProof deployment and qualification guide](https://docs.veriproof.app/agent-integrations/copilot-studio-deployment) · [Microsoft custom connector solution guidance](https://learn.microsoft.com/en-us/connectors/custom-connectors/customconnectorssolutions)
+
+## Files
+
+| File | Use |
+| --- | --- |
+| [cases.json](cases.json) | Three synthetic requests, their proposed decisions, and the facts the practice rules check. |
+| [exercise.mjs](exercise.mjs) | Runs the practice rules, reviewer handoff, and application writes. |
+| [exercise.test.mjs](exercise.test.mjs) | Checks the simulated stop, review, rejection, allowed write, stale input, and repeat. |
+| [agent-instructions.md](agent-instructions.md) | Editable instructions for your three sandbox agent tasks. |
+| [practice-prompts.md](practice-prompts.md) | Prompts with expected results for the offline rehearsal and connected sandbox. |
+| [LICENSE](LICENSE) | MIT license for the workshop files. |

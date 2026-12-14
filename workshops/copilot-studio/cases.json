@@ -1,0 +1,23 @@
+[
+  {
+    "id": "workshop-01",
+    "version": 1,
+    "proposedDecision": "deny",
+    "physicianReviewed": false,
+    "specialtyMatches": true
+  },
+  {
+    "id": "workshop-02",
+    "version": 1,
+    "proposedDecision": "approve",
+    "physicianReviewed": true,
+    "specialtyMatches": false
+  },
+  {
+    "id": "workshop-03",
+    "version": 1,
+    "proposedDecision": "approve",
+    "physicianReviewed": true,
+    "specialtyMatches": true
+  }
+]
