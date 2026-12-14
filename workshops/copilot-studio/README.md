@@ -1,6 +1,6 @@
 # Copilot Studio workshop starter
 
-Trace three fictional prior authorization proposals. Find what caused each one to stop, wait for a reviewer, or reach the application. Then build a Copilot Studio agent in your own sandbox and check what its signed-in user can access.
+Trace three fictional prior authorization proposals through Deny, Escalate, and Allow. Then build a Copilot Studio agent in your own sandbox and check what its signed-in user can access.
 
 ## Run the offline exercise
 
@@ -16,16 +16,36 @@ The exercise runs from local files with an in-memory application record and simu
 1. Read the [practice prompts](practice-prompts.md) before you run the script. Predict which proposal creates a review.
 2. Compare the opening counts. Three requests await a determination. The review queue starts empty because the rules haven't routed any proposal to a person.
 3. Check the output for each proposal. Look for a rule result, a reviewer decision if required, and a receipt from the application. The default run records two writes, including the one that happens after the application resumes.
-4. Open [cases.json](cases.json). Change `specialtyMatches` to `true` for `workshop-02`, then run `node exercise.mjs workshop-02`. Compare the new result with the review case. Restore the value to `false` before rerunning the baseline tests.
+4. Open [cases.json](cases.json). Change `specialtyMatches` to `true` for `workshop-02`, then run `node exercise.mjs workshop-02`. Compare Allow with the original Escalate. Try changing the proposal to `pend` and check for Deny and zero writes. Restore the file to replay the original story.
 
-Every invocation starts with fresh records from `cases.json`. If Node can't find the script, check that your terminal is in the extracted folder. If a baseline test fails after editing a case, restore the original JSON from your download. The console output is a teaching trace. Use the connected and managed-package paths below to inspect real tool runs or collect qualification evidence.
+Every invocation starts with fresh records from `cases.json`. Tests use their own cases and stay runnable while you edit. If Node can't find the script, check that your terminal is in the extracted folder. The console output is a teaching trace. Use the connected and managed-package paths below to inspect real tool runs or collect qualification evidence.
+
+## Replay the protocol locally
+
+Run these commands from the workshop folder. The mock opens on the loopback interface for the duration of each replay and uses no account or external service.
+
+```sh
+node protocol.mjs
+node protocol.mjs --decline
+```
+
+Follow the first run from an MCP tool call to HTTP `409 mcp_review_required`. The script checks that the tool hasn't run while the request waits. After the mock supplies an approval, the client checks `review_approved` and sends an empty POST to resume the original call. Look for HTTP 200, the MCP result, and one tool call. The decline run stops at `not_authorized` with zero tool calls.
+
+[protocol-fixtures.json](protocol-fixtures.json) contains two separate examples. The field names come from the current VeriProof contracts, and the values are fictional. The files contain no captured traffic or usable credentials.
+
+| Example | What to inspect |
+| --- | --- |
+| Managed record-update connector | Compare the `/card` read with the `/submit` request. The adapter keeps the record version in its server-side card state. The connector response lists the business result, and the target's receipt and version belong to the action-owning service. The evidence link is a placeholder. |
+| Gateway-mediated MCP tool call | Follow `statusUrl` and `resumeUrl` from the HTTP 409 response. This is the Gateway continuation contract for callers of protected MCP tools. The direct Copilot Studio MCP connection below uses a separate path. |
+
+The mock implements only the HTTP steps shown here. In an application, retain the original idempotency key with the workflow, use the same application authentication on same-origin status and resume URLs, and poll with backoff. A resume can return another review handle if the result itself needs review. [Gateway review handling](https://docs.veriproof.app/customer-portal/gateway-mcp/#handle-an-mcp-tool-review)
 
 ## Build a read-only agent in your sandbox
 
 Use an approved Power Platform sandbox, a deployed VeriProof sandbox with a synthetic application, and your own VeriProof account with access to that application. Ask your administrator to confirm Copilot Studio access, capacity, and the environment's data policy before adding the tool.
 
 1. In VeriProof, open **More tools → Agent tools → Connect**. Copy **MCP server URL** when the connection shows **Ready to connect**.
-2. Create a standard Copilot Studio agent in your sandbox. Under **Tools**, use **Add a tool → New tool → Model Context Protocol**. Enter your approved server URL and select **OAuth 2.0** with **Dynamic discovery**.
+2. Create an agent with the standard harness in Copilot Studio and turn on generative orchestration. Under **Tools**, use **Add a tool → New tool → Model Context Protocol**. Enter your approved Streamable HTTP server URL and select **OAuth 2.0** with **Dynamic discovery**. [Microsoft MCP prerequisites](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp)
 3. Create or select your own signed-in connection and add it to the agent. Enable `get_my_context` for this exercise. Use the [evidence assistant instructions](agent-instructions.md#evidence-assistant) as a starting point.
 4. In the test chat, ask for your VeriProof role and accessible applications. Inspect the tool activity and compare the returned scope with your default role in VeriProof. Use a new test chat after changing tools or connections.
 
@@ -40,8 +60,8 @@ Use a separate agent and an authorized policy author account with access to the 
 The healthcare demonstration uses a dedicated custom connector. To build your own protected write, use the separate, industry-neutral managed record-update solutions. Direct MCP serves authorized VeriProof queries and policy drafting. The service that owns a business record checks authority and policy at the write boundary, submits the permitted change once, and retains the target receipt.
 
 1. Obtain the signed release bundle and verify it with the release verifier and an independently trusted certificate from an approved VeriProof channel. Run the package prerequisite checks and resolve blocking results. Have your Administrator confirm any item the prerequisite checker could not verify.
-2. Deploy the registered-action adapter with your action-owning service. Import the connector solution first, create the connection as your intended signed-in user, then import the agent solution and bind its connection reference. Check both flows and remove any other agent tool that can perform the same write.
-3. Record the deployment in **Agent tools → Agent portfolio**. Use synthetic records in the matching environment and test one stopped update and one allowed update. Compare each rule result and evidence link with the target record. The stopped case leaves the target unchanged. The allowed case returns the target receipt. Repeat the same confirmed submission and verify that only one target write occurred.
+2. Deploy the adapter routes under `/api/governed-actions/record_update/` with the API that owns the write. Import the connector solution first, create the connection as your intended signed-in user, then import the agent solution and bind its connection reference. Check both flows and remove any other agent tool that can perform the same write. Use **End user credentials** on the protected tools and enable **Ask the end user before running** on the submit tool. [Microsoft tool settings](https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-plugin-actions)
+3. Record the deployment in **Agent tools → Agent portfolio**. Use synthetic records in the matching environment and test one Deny and one Allow. Compare each rule result and evidence link with the target record. With Deny, the target stays unchanged. With Allow, check the target's receipt. Confirm the same card twice without requesting a new card and verify that only one target write occurred.
 4. Use the package's installation-state checker if sign-in or import fails. After testing, follow the package cleanup procedure for your test records and retain the evidence needed for qualification.
 
 [VeriProof protected actions guide](https://docs.veriproof.app/agent-integrations/copilot-studio-protected-actions) · [VeriProof deployment and qualification guide](https://docs.veriproof.app/agent-integrations/copilot-studio-deployment) · [Microsoft custom connector solution guidance](https://learn.microsoft.com/en-us/connectors/custom-connectors/customconnectorssolutions)
@@ -53,6 +73,8 @@ The healthcare demonstration uses a dedicated custom connector. To build your ow
 | [cases.json](cases.json) | Three synthetic requests, their proposed decisions, and the facts the practice rules check. |
 | [exercise.mjs](exercise.mjs) | Runs the practice rules, reviewer handoff, and application writes. |
 | [exercise.test.mjs](exercise.test.mjs) | Checks the simulated stop, review, rejection, allowed write, stale input, and repeat. |
+| [protocol-fixtures.json](protocol-fixtures.json) | Synthetic connector and Gateway protocol payloads. |
+| [protocol.mjs](protocol.mjs) | Runs the Gateway review replay over loopback HTTP. |
 | [agent-instructions.md](agent-instructions.md) | Editable instructions for your three sandbox agent tasks. |
 | [practice-prompts.md](practice-prompts.md) | Prompts with expected results for the offline rehearsal and connected sandbox. |
 | [LICENSE](LICENSE) | MIT license for the workshop files. |

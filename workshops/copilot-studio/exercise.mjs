@@ -1,20 +1,33 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-export const cases = JSON.parse(readFileSync(new URL('./cases.json', import.meta.url), 'utf8'));
-
 function checkRules(record) {
+  if (!['approve', 'deny'].includes(record.proposedDecision)) {
+    return { result: 'Deny', reason: 'Unrecognized decision. Choose approve or deny.' };
+  }
+  if (typeof record.physicianReviewed !== 'boolean' || typeof record.specialtyMatches !== 'boolean') {
+    return { result: 'Deny', reason: 'The rule needs an explicit yes or no for both review facts.' };
+  }
   if (record.proposedDecision === 'deny' && !record.physicianReviewed) {
-    return { result: 'stopped', reason: 'The proposed denial needs physician review.' };
+    return { result: 'Deny', reason: 'The proposed denial needs physician review.' };
   }
   if (!record.specialtyMatches) {
-    return { result: 'review required', reason: 'A specialist must review this proposal.' };
+    return { result: 'Escalate', reason: 'A specialist must review this proposal.' };
   }
-  return { result: 'allowed', reason: 'The proposal passed both workshop rules.' };
+  return { result: 'Allow', reason: 'The proposal passed both workshop rules.' };
 }
 
-export function createExercise(fixtures = cases) {
-  const records = new Map(fixtures.map((record) => [record.id, { ...record, status: 'awaiting determination' }]));
+export function createExercise(fixtures) {
+  const records = new Map();
+  for (const record of fixtures) {
+    if (typeof record?.id !== 'string' || !/^[a-z0-9-]+$/.test(record.id) || records.has(record.id)) {
+      throw new Error('Each workshop record needs a unique ID using lowercase letters, numbers, or hyphens.');
+    }
+    if (!Number.isSafeInteger(record.version) || record.version < 1 || record.version === Number.MAX_SAFE_INTEGER) {
+      throw new Error(`Set a valid positive record version for ${record.id}.`);
+    }
+    records.set(record.id, { ...record, status: 'awaiting determination' });
+  }
   const sessions = new Map();
   const receipts = [];
 
@@ -39,6 +52,9 @@ export function createExercise(fixtures = cases) {
     submit(id, confirmedVersion) {
       const record = records.get(id);
       if (!record) throw new Error('Choose an exact workshop request ID.');
+      if (!Number.isSafeInteger(confirmedVersion) || confirmedVersion < 1) {
+        throw new Error('Open the current record and confirm its details before submitting.');
+      }
       const key = `${id}:${confirmedVersion}`;
       if (sessions.has(key)) return structuredClone(sessions.get(key));
       if (record.version !== confirmedVersion || record.status !== 'awaiting determination') {
@@ -53,8 +69,8 @@ export function createExercise(fixtures = cases) {
         review: null,
         receipt: null,
       };
-      if (session.ruleCheck.result === 'review required') session.review = { decision: 'pending' };
-      if (session.ruleCheck.result === 'allowed') execute(record, session);
+      if (session.ruleCheck.result === 'Escalate') session.review = { decision: 'pending' };
+      if (session.ruleCheck.result === 'Allow') execute(record, session);
       sessions.set(key, session);
       return structuredClone(session);
     },
@@ -84,10 +100,11 @@ export function createExercise(fixtures = cases) {
 }
 
 function run(selectedId) {
-  const workshop = createExercise();
+  const cases = JSON.parse(readFileSync(new URL('./cases.json', import.meta.url), 'utf8'));
+  const workshop = createExercise(cases);
   const requests = workshop.showRequests();
   const selected = selectedId ? requests.filter(({ id }) => id === selectedId) : requests;
-  if (selected.length === 0) throw new Error('Choose workshop-01, workshop-02, or workshop-03.');
+  if (selected.length === 0) throw new Error(`Choose a request ID from cases.json: ${requests.map(({ id }) => id).join(', ')}.`);
 
   console.log('Requests awaiting determination:', requests.filter(({ status }) => status === 'awaiting determination').length);
   console.log('Reviews waiting for a person:', workshop.showReviewQueue().length);

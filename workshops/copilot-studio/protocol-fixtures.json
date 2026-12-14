@@ -1,0 +1,56 @@
+{
+  "recordUpdate": {
+    "cardPath": "/api/governed-actions/record_update/card",
+    "cardRequest": { "record_reference": "DEMO-42" },
+    "cardResponse": {
+      "target_reference": "DEMO-42",
+      "current_state": { "current_status": "pending", "record_version": "1" },
+      "available_operations": ["approved", "denied", "cancelled"],
+      "guidance": "Review the current details. Submit one explicit action for a VeriProof rules check."
+    },
+    "submitPath": "/api/governed-actions/record_update/submit",
+    "submitRequest": {
+      "record_reference": "DEMO-42",
+      "requested_status": "approved",
+      "reason": "Confirmed the sample record.",
+      "client_session_id": "demo-conversation"
+    },
+    "submitResponse": {
+      "outcome": "completed",
+      "message": "The customer system recorded the permitted action.",
+      "record_reference": "DEMO-42",
+      "recorded_status": "approved",
+      "evidence_url": "/example-evidence/demo-session"
+    },
+    "targetReceipt": {
+      "receiptId": "demo-target-receipt",
+      "recordVersion": "2",
+      "customerResult": { "recorded_status": "approved" }
+    }
+  },
+  "gatewayMcp": {
+    "toolPath": "/mcp/workshop",
+    "toolRequest": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "tools/call",
+      "params": { "name": "release_demo_record", "arguments": { "reference": "DEMO-42" } }
+    },
+    "pauseResponse": {
+      "error": "mcp_review_required",
+      "requestId": "00000000000040008000000000000001",
+      "state": "awaiting_review",
+      "expiresAt": "2099-01-01T00:00:00Z",
+      "statusUrl": "/mcp/workshop/reviews/00000000000040008000000000000001",
+      "resumeUrl": "/mcp/workshop/reviews/00000000000040008000000000000001/resume"
+    },
+    "resumeResponse": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "content": [{ "type": "text", "text": "Released DEMO-42. Receipt demo-release-1." }],
+        "isError": false
+      }
+    }
+  }
+}

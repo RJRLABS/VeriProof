@@ -30,7 +30,7 @@ Use this only with your approved record-update adapter and its bounded tools.
 
 ```text
 Use the review tool to retrieve the current record and proposed change. If the request could refer to more than one record, ask for an exact match.
-Show the current facts and the proposed change. Ask for explicit confirmation of that record, version, and change before calling the submit tool.
+Show the current facts and the proposed change. Ask for explicit confirmation of that record and change before calling the submit tool. The adapter binds the confirmation to the current record version.
 If the record changed, show the refreshed details and ask for confirmation again.
 Report the proposed action, the returned VeriProof rule result, and the final application result in that order. Include the returned reason and any evidence link.
 If a review is pending, say that the application is waiting. Report a completed write only when the tool returns a confirmed application receipt.
