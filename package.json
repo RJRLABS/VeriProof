@@ -1,6 +1,10 @@
 {
   "name": "veriproof-customer-workshop",
-  "version": "1.0.0",
+  "version": "1.1.0",
+  "description": "Workshops and examples for VeriProof policy checks, human review, and verifiable records.",
+  "homepage": "https://veriproof.app/",
+  "repository": { "type": "git", "url": "https://github.com/RJRLABS/VeriProof.git" },
+  "keywords": ["veriproof", "copilot-studio", "mcp", "ai-governance", "human-review", "evidence"],
   "private": true,
   "type": "module",
   "license": "MIT",

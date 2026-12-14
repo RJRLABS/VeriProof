@@ -1,13 +1,15 @@
 # VeriProof workshops
 
-Follow a proposed agent action from its policy result to the record in the application that owns the action. The workshops run locally with fictional records and require no service accounts, credentials, or runtime downloads.
+VeriProof checks proposed AI agent actions against your organization's rules, routes exceptions to authorized reviewers, and records what the application reports doing. The local workshops use fictional records so you can follow those events without an account. Learn more at [VeriProof](https://veriproof.app/).
 
 | I want to… | Start here |
 | --- | --- |
 | Practice reviewing a proposed determination | Run the [Copilot Studio workshop](workshops/copilot-studio/README.md). Follow fictional prior authorization requests through policy, review, and the application record. |
 | Test an approved change and a replay | Run the [refund workshop](workshops/refund-approval/README.md). Change the policy and check how often the ledger records a payment. Prefer the browser? Open the [refund simulator](https://veriproof.app/simulators/refund-support/). |
 | Verify an evidence sample | Follow the [signed refund evidence exercise](evidence/README.md). Verify the files and reconcile the timeline with the ledger. |
-| Connect my own test agent | Use the [Copilot Studio sandbox checklist](guides/copilot-studio-sandbox.md), the [Development Gateway checklist](guides/development-gateway.md), or the [LangGraph tutorial](https://docs.veriproof.app/training/developer/govern-a-real-agent). |
+| Run a real VeriProof policy test from Copilot Studio | Use [your own Copilot Studio agent](guides/copilot-studio-sandbox.md#test-a-policy-in-your-own-agent) to run a draft rule and inspect its test results. |
+| Check a proposal with a Copilot Studio custom connector | Follow the [sandbox REST lab](guides/copilot-studio-rest-policy-lab.md) to match a runtime decision to its session. |
+| Record a runtime decision or evaluate an integration | Start with the [LangGraph tutorial](https://docs.veriproof.app/training/developer/govern-a-real-agent), the [Development Gateway checklist](guides/development-gateway.md), or the [Copilot Studio protected-write checklist](guides/copilot-studio-sandbox.md#check-a-protected-write). |
 | Find training for my role | Open the [Learning Center](https://learn.veriproof.app/learn) or read about [VeriProof Certification](https://learn.veriproof.app/certification). |
 
 ## Quick start
@@ -31,7 +33,7 @@ npm test
 
 The first command checks the signed refund files. The second runs the tests for both workshops and the evidence verifier.
 
-See [support](SUPPORT.md) for workshop issues and customer support.
+See [support](SUPPORT.md) for workshop issues and customer support, or [contribute a fix](CONTRIBUTING.md).
 
 ## License
 
