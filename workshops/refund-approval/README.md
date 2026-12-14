@@ -3,7 +3,6 @@
 Use Node.js 22 or later and npm. From the checkout root:
 
 ```sh
-npm ci --offline --no-audit
 npm run workshop
 ```
 
