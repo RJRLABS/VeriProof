@@ -4,6 +4,18 @@ In a sandbox, ask your own Copilot Studio agent to check two fictional payment p
 
 On December 14, 2026, we imported these files with Power Platform CLI 1.43.6 and confirmed the connector appeared in a Developer environment. The next checks are creating a connection and running both requests from test chat.
 
+## Get the lab files
+
+On the [repository home page](https://github.com/RJRLABS/VeriProof), select **Code → Download ZIP**. Extract the archive and open a terminal in `guides`. It contains the connector definition, connection settings and request helper.
+
+To preview a request offline with Node.js 22 or later, run this command with the fictional session ID shown here.
+
+```sh
+node prepare-policy-lab.mjs vps_0123456789abcdef0123456789abcdef
+```
+
+You should see `QS-40` and `payment_amount` set to `40`. Use your own Session ID for the live check.
+
 ## Before you start
 
 - Use an approved Power Platform sandbox or Developer environment where you can create a Copilot Studio agent and use custom connectors. In Copilot Studio, select that environment. Use the same environment in the Power Apps maker portal and Power Platform CLI. Confirm your organization's data policy allows the connector's host. [Microsoft guidance for adding tools](https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent).
@@ -14,9 +26,9 @@ Open **Applications → Config → Keys → API key** for the lab application. C
 
 ## Choose your first check
 
-**See a live decision.** With just the Development key and access to sessions, you can test the 40-unit proposal on a new application. Complete step 1 below, then go to the connector setup. An Allow result with “No policy restriction” confirms the request reached VeriProof. It leaves the threshold and review routing untested.
+**See a live decision.** With just the Development key and access to sessions, you can test the 40-unit proposal on a new application. [Create the 40-unit session](#create-the-sample-sessions), [connect the lab tool](#connect-the-lab-tool), then [run and verify](#run-and-verify) just the first case. An Allow result with “No policy restriction” confirms the request reached VeriProof. It leaves the threshold and review routing untested.
 
-**Test the review rule.** Ask a Governance Engineer to create the rule and a Developer to confirm the field. Have an administrator check **Settings → Human review and escalation → Application setup** for this application and environment. Agree on a reviewer who can close the test. If **Policy → Rules** offers **Open Members** instead of a rule editor, switch to your Governance Engineer role or ask the assigned engineer to complete step 2.
+**Test the review rule.** Ask a Governance Engineer to create the rule and a Developer to confirm the field. Have an administrator check **Settings → Human review and escalation → Application setup** for this application and environment. Agree on a reviewer who can close the test. If **Policy → Rules** offers **Open Members** instead of a rule editor, switch to your Governance Engineer role or ask the assigned engineer to [create the review rule](#create-the-review-rule).
 
 ### Set up the review case
 
@@ -24,12 +36,18 @@ Skip this section for the 40-unit check alone.
 
 1. In **Application setup**, type the lab application name into **Application**. The first result can be a different application. Check its name and Development environment.
 2. Open **Review profiles and routing → New profile**. Name it **Fictional payment review** and confirm the key is `fictional-payment-review`. Keep **Approval** and leave the optional instructions blank. Select **Create draft**, **Check profile**, then **Turn on profile**. Check for **Active**.
-3. Open **Setup checks**. If there are no eligible reviewers, use **Assign reviewer access** to give your test reviewer access to this application. Return to **Review profiles and routing**, choose that person under **Named reviewer** and save. Verify the signed callback under **Callback and test** before proceeding.
+3. Open **Setup checks**. If the reviewer needs access, follow **Assign reviewer access**. Find the person by email and choose **Edit access → Edit role applications**. Under **Decision Reviewer**, select **Change applications**, add the lab application and confirm the change. Keep their existing assignments. The page may also show a Compliance Officer suggestion. Use the reviewer’s own role for this lab.
+4. Return to **Review profiles and routing**. Check that the eligible reviewer count is at least one. Choose your reviewer under **Named reviewer**, save and check that **Effective path** shows the right person. Verify the signed callback under **Callback and test** before proceeding.
 
-## Prepare the two cases
+## Create the sample sessions
 
-1. Follow [Send the first session in the Python quickstart](https://docs.veriproof.app/getting-started/quickstart/#send-the-first-session). Run `python quickstart.py 40`. If you plan to test review, also run `python quickstart.py 140` before adding the rule. The quickstart writes only temporary local test receipts. Open the resulting sessions in the Development application's **Sessions** tab. Keep each session ID next to its case reference and note the application ID from the portal. Wait until each session is visible before sending the REST requests.
-2. Follow [Create the test rule](https://docs.veriproof.app/getting-started/quickstart/#create-the-test-rule) to confirm `payment_amount` and scope a before-action rule to `payment.create`. In the quickstart, replace **Deny** with **Escalate** above `100` in both the rule and its test. Confirm that the review goes to your test reviewer. Save two policy tests with expected results of **Allow** for `40` and **Escalate** for `140`. Check readiness and enforce the test rule for this Development application. If the review setup blocks enforcement, leave the rule unenforced, exercise only `QS-40`, and record the blocker. A Shadow result does not qualify as an Escalate from the live rule.
+Follow the [Python quickstart](https://docs.veriproof.app/getting-started/quickstart/#install-the-approved-packages) to install the SDK, set the Development key and save the example as `quickstart.py`. Run `python quickstart.py 40`. If you plan to test review, also run `python quickstart.py 140` before adding the rule. The quickstart writes only temporary local test receipts. Open the resulting sessions in the Development application's **Sessions** tab. Keep each session ID next to its case reference and note the application ID from the portal. Wait until each session is visible before sending the REST requests.
+
+For the 40-unit check alone, go straight to [Connect the lab tool](#connect-the-lab-tool).
+
+## Create the review rule
+
+Follow [Create the test rule](https://docs.veriproof.app/getting-started/quickstart/#create-the-test-rule) to confirm `payment_amount` and scope a before-action rule to `payment.create`. In the quickstart, replace **Deny** with **Escalate** above `100` in both the rule and its test. Confirm that the review goes to your test reviewer. Save two policy tests with expected results of **Allow** for `40` and **Escalate** for `140`. Check readiness and enforce the test rule for this Development application. If the review setup blocks enforcement, leave the rule unenforced, exercise only `QS-40`, and record the blocker. A Shadow result does not qualify as an Escalate from the live rule.
 
 ## Connect the lab tool
 
