@@ -20,6 +20,8 @@ The exercise runs from local files with an in-memory application record and simu
 
 Every invocation starts with fresh records from `cases.json`. Tests use their own cases and stay runnable while you edit. If Node can't find the script, check that your terminal is in the extracted folder. The console output is a teaching trace. Use the connected and managed-package paths below to inspect real tool runs or collect qualification evidence.
 
+To run the REST policy lab, use the full repository download. Its `guides/` folder contains the connector definition, connection settings, and request helper. You can also run this offline exercise from `workshops/copilot-studio/` in that download.
+
 ## Replay the protocol locally
 
 Run these commands from the workshop folder. The mock opens on the loopback interface for the duration of each replay and uses no account or external service.
@@ -53,7 +55,7 @@ If the tool fails to connect, check the Power Platform data policy and reconnect
 
 ### Try a draft-only policy assistant
 
-Use a separate agent and an authorized policy author account with access to the sandbox application. Enable the six policy tools listed in the drafting guide and paste the [policy drafting instructions](agent-instructions.md#policy-drafting-assistant). Ask the agent to discover the available contexts, choose one, and provide one matching and one boundary example using a confirmed fact. Compare the deterministic results. Confirm a save only when you're ready to open the draft in **Policy workspace**. Leave approval and activation in that workspace. [VeriProof policy drafting guide](https://docs.veriproof.app/agent-integrations/copilot-studio-policy-drafting)
+Use a separate agent and an authorized policy author account with access to the sandbox application. Follow the [sandbox draft exercise](https://github.com/RJRLABS/VeriProof/blob/main/guides/copilot-studio-sandbox.md#test-a-policy-in-your-own-agent) for the tool list and three test cases. Paste the [policy drafting instructions](agent-instructions.md#policy-drafting-assistant) and compare the tool results with the expected outcomes. Confirm a save only when you're ready to open the draft in **Policy workspace**. Leave approval and activation in that workspace.
 
 ## Verify a protected write in an approved sandbox
 
