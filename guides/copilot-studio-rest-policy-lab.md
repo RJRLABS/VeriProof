@@ -2,7 +2,9 @@
 
 In a sandbox, ask your own Copilot Studio agent to check two fictional payment proposals. Inspect the response from VeriProof and open the matching policy decision in the portal. This exercise calls the live evaluator and can open a Human Review case. It includes no payment tool and sends no payments.
 
-In our December 14, 2026 test, the connector appeared in Copilot Studio and accepted both credentials in masked fields. Microsoft confirmed the connection. Saving the agent required a current authoring license.
+Plan 30 minutes for a first check after the connector and sample session are ready. Schedule review setup separately before trying the escalation case.
+
+Use your organization's Copilot Studio license and a Power Platform sandbox where you can create a custom connector and add it to your agent.
 
 ## Get the lab files
 
@@ -18,26 +20,28 @@ This command runs offline and prints the request body only. The output shows cas
 
 ## Save a blank agent first
 
-Check authoring access before you create a key. A maker can see existing agents and connect a tool even when their license has expired.
+Verify that you can save a draft and open the tool picker before you create a VeriProof key.
 
 1. Open [Copilot Studio](https://copilotstudio.microsoft.com/) with your work or school account. Select the approved Developer or sandbox environment.
 2. Choose **Agents → New agent**. If Home shows **Explore what else is possible with agents**, choose **Agent** under **Build with standard orchestration**. Some versions show **Other ways to build** or **Create blank agent**.
 3. Name the draft `VeriProof REST policy lab`. Enter “Check fictional payment proposals only” as its instructions and select **Save** or **Create**. Confirm the saved draft reopens from **Agents**. Keep it unpublished.
-4. If Studio can’t check your license, select **Try again**. If saving fails, check [Microsoft trial eligibility](https://go.microsoft.com/fwlink/?LinkId=2107702) or ask your Microsoft administrator to confirm an active Copilot Studio authoring license and maker permissions in that environment. Retry saving before you continue.
+4. In the saved draft, select **Tools → Add a tool** and check that the tool picker opens. If you see **Upgrade your license to start using tools**, stop before creating a key, even if the draft saved.
+5. If Studio can’t check your license, select **Try again**. Your Microsoft administrator can confirm which environment and maker permissions to use. Continue once you can save the draft and open the tool picker.
 
 ## Before you start
 
+- Install Python 3.11, 3.12, or 3.13 to create the sample sessions, Microsoft Power Platform CLI (`pac`) to import the connector, and Node.js 22 or later to run the request helper. [Python SDK quickstart](https://docs.veriproof.app/getting-started/quickstart/#install-the-approved-packages) · [Install Power Platform CLI](https://learn.microsoft.com/en-us/power-platform/developer/cli/introduction)
 - Use an approved Power Platform sandbox or Developer environment with a Dataverse database, Copilot Studio maker access, and permission to create custom connectors. Use the same environment in Copilot Studio, the Power Apps maker portal, and Power Platform CLI. Confirm your organization's data policy allows the connector's host. [Microsoft guidance for adding tools](https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent).
 - Use a dedicated VeriProof **Development** application, your own user access to its sessions, and a dedicated lab key that permits direct SDK runtime requests. A Developer evaluation can provide a place to set up the application. In **Set up SDK**, verify that the runtime origin matches the supplied connector's `https://ingest.veriproof.app`. If it differs, stop before entering a key and confirm the correct connector for your runtime. Note the customer portal origin from your browser for the decision links. [Developer evaluation](https://veriproof.app/start/), [SDK setup](https://docs.veriproof.app/settings/sdk-quickstart/).
-- For the Escalate case, use an application with an active review profile, an eligible reviewer assigned to your test routing, and an already tested and active **Application (SDK)** callback for the same Development environment. If you have no such callback, run the Allow case and stop there. Rule readiness checks call out a missing profile or callback. [Review responsibilities](https://docs.veriproof.app/human-review/roles/), [Application callback setup](https://docs.veriproof.app/human-review/callback-operations/).
+- For the Escalate case, use an active review profile, an eligible assigned reviewer, and a tested **Application (SDK)** callback for the same Development environment. If your application has no callback, use the [temporary Learn callback](#receive-the-review-response-in-learn). While callback setup is incomplete, run the Allow case. [Review responsibilities](https://docs.veriproof.app/human-review/roles/), [Application callback setup](https://docs.veriproof.app/human-review/callback-operations/).
 
-Open **Applications → Config → Keys → API key** for the lab application. Confirm the Development environment before creating its key. If a key is restricted to a gateway, keep that restriction and use a separate lab application. For the Escalate case, check **Review & outcomes** with your administrator. Grant only the review access the test needs. [Manage keys and review access](https://docs.veriproof.app/settings/api-keys/).
+Open **Applications → Config → Keys → API key** for the lab application. Confirm the Development environment before creating its key. If a key is restricted to a gateway, keep that restriction and use a separate lab application. If you plan to test Escalate, start in **Review & outcomes**. Have your administrator issue the dedicated key with **Human review access** before you set up the connection. [Manage keys and review access](https://docs.veriproof.app/settings/api-keys/).
 
 ## Choose your first check
 
 **See a live decision.** With just the Development key and access to sessions, you can test the 40-unit proposal on a new application. [Create the 40-unit session](#create-the-sample-sessions), [connect the lab tool](#connect-the-lab-tool), then [run and verify](#run-and-verify) just the first case. An Allow result with “No policy restriction” confirms the request reached VeriProof. It leaves the threshold and review routing untested.
 
-**Test the review rule.** Ask a Governance Engineer to create the rule and a Developer to confirm the field. Have an administrator check **Settings → Human review and escalation → Application setup** for this application and environment. Agree on a reviewer who can close the test. If **Policy → Rules** offers **Open Members** instead of a rule editor, switch to your Governance Engineer role or ask the assigned engineer to [create the review rule](#create-the-review-rule).
+**Test the review rule.** Check that your Governance Engineer and Developer can both open the dedicated application. The engineer creates the rule. The assigned Developer needs the **Developer** role to claim the request in **Inbox → Developer requests** and confirm the field. Have an administrator check **Settings → Human review and escalation → Application setup** for this application and environment. Agree on a reviewer who can close the test. If **Policy → Rules** offers **Open Members** instead of a rule editor, switch to your Governance Engineer role or ask the assigned engineer to [create the review rule](#create-the-review-rule).
 
 ### Set up the review case
 
@@ -47,6 +51,13 @@ Skip this section for the 40-unit check alone.
 2. Open **Review profiles and routing → New profile**. Name it **Fictional payment review** and confirm the key is `fictional-payment-review`. Keep **Approval** and leave the optional instructions blank. Select **Create draft**, **Check profile**, then **Turn on profile**. Check for **Active**.
 3. Open **Setup checks**. If the reviewer needs access, follow **Assign reviewer access**. Find the person by email and choose **Edit access → Edit role applications**. Under **Decision Reviewer**, select **Change applications**, add the lab application and confirm the change. Keep their existing assignments. The page may also show a Compliance Officer suggestion. Use the reviewer’s own role for this lab.
 4. Return to **Review profiles and routing**. Check that the eligible reviewer count is at least one. Choose your reviewer under **Named reviewer**, save and check that **Effective path** shows the right person. Verify the signed callback under **Callback and test** before proceeding.
+
+### Receive the review response in Learn
+
+1. Open [Build step 4 in VeriProof Learn](https://learn.veriproof.app/learn/copilot-studio/build#copilot-runtime), sign in, and create a callback address using your Development application ID. Copy the address when it appears. If you close the page before copying it, return to Build and replace the address.
+2. In the Customer Portal, go to **Settings → Human review and escalation → Application setup**. Select the same application and Development environment. Open **Callback and test** and choose **Application (SDK)**. Paste the address into **Application callback address**, confirm the **Application owner**, and select **Create callback**. If domain approval is required, have your VeriProof Administrator add the exact Learn hostname in **Organization setup → Policy and callbacks → Approved callback domains** and publish the change. Return to **Application setup** and reselect the lab application before saving.
+3. Select **Send safe test**. After it passes, complete the setup confirmations, then select **Turn on callback**. In Learn, select **Refresh callback status**. The safe test checks reachability. Learn can identify the source after it receives a signed review outcome.
+4. Complete the 140-unit case and have the assigned reviewer decline the fictional payment. Refresh the status in Learn. Compare the displayed application, organization and environment with the Customer Portal, then select **Confirm delivery source** if they match. Compare the review case reference with the case you closed. Learn confirms delivery. The lab sends no payment.
 
 ## Create the sample sessions
 
@@ -145,7 +156,7 @@ For a manual 40-unit check, replace the session ID and both copies of `RUN_ID` b
 | `QS-140`, 140 units | `escalate` with a `reviewReference` | The decision matches the active test rule and the review appears in the authorized reviewer's queue. |
 
 1. In the activity map, select **Evaluate a fictional payment proposal**. Compare the action node's input with your confirmed request, including the nested `snapshot`. Check that exactly one call ran and that the action node's output contains the expected `verdict`, the matching `decisionCorrelationId`, and `degraded: false`. For Escalate, also check the returned `reviewReference`. If the request differs or the result is missing, degraded, or unexpected, stop and inspect the tool output. If the connector returns an empty `401`, check the Functions key segment in the dedicated connection. [Runtime authentication](https://docs.veriproof.app/api-reference/#runtime-authentication).
-2. Open the session using the portal origin you verified in **Before you start**. Fill these path values with your application ID, the exact request session ID, and returned `decisionCorrelationId`. You can ask the agent to format the link using that fixed portal origin and those values. Open it yourself. If it shows only the earlier SDK setup decision, check for the new correlation ID in **Controls and evidence → Show policy decision records**. [Policy decision linking](https://docs.veriproof.app/getting-started/quickstart/#prove-the-result).
+2. Open the session using the portal origin you verified in **Before you start**. Fill these path values with your application ID, the exact request session ID, and returned `decisionCorrelationId`. Use that correlation ID for the link’s `decisionId` parameter even when the response’s `decisionId` is empty. The portal highlights the matching check under **Controls and evidence**. If you see only the earlier SDK checks, compare the session and correlation IDs with the tool output. [Policy decision linking](https://docs.veriproof.app/getting-started/quickstart/#prove-the-result).
 
    ```text
    /applications/{applicationId}/sessions/{sessionId}?tab=decision&decisionId={decisionCorrelationId}
@@ -158,5 +169,6 @@ The API's `evidenceReference` is an internal identifier. The portal link helps y
 ## Close the sandbox exercise
 
 1. If the lab opened a review, have the assigned reviewer choose **Do not allow this action** for the case whose reference matches the tool output. Confirm the case is closed and check the session for any attempted business action or continuation. [Review and respond](https://docs.veriproof.app/human-review/reviewer-inbox/).
+   - If you used Learn, restore any prior approved callback through **Callback and test → Change callback address → Save new callback version**. Pass **Send safe test** and select **Turn on callback** for the approved replacement. For a dedicated lab application with no replacement, ask your Administrator to retire the test configuration. Select **Revoke callback address** in Learn after the review closes and the application is ready for cleanup.
 2. In VeriProof, choose **Revoke** for the dedicated lab key in **Config → Keys → API key** and confirm the key is no longer active. Remove or disable the lab rule through your sandbox's change workflow. Retain the test records according to your organization's policy.
 3. In Copilot Studio, delete the draft agent created for this lab. In the same Power Platform environment, open **Connections** in the Power Apps maker portal and delete the dedicated lab connection. Delete the custom connector only if you created it for this exercise and nothing else uses it. [Delete an agent](https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-first-bot?tabs=webApp#delete-an-agent), [Manage connections](https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/add-manage-connections).

@@ -1,13 +1,18 @@
 # Evaluate Copilot Studio in your sandbox
 
-Use your own Copilot Studio agent to run real VeriProof draft tests. You'll compare a request that passes with one at the rule boundary and one with a missing value. If you prefer to start offline, run the [local workshop](../workshops/copilot-studio/README.md) or [replay the protocol locally](../workshops/copilot-studio/README.md#replay-the-protocol-locally).
+Use your organization's Copilot Studio license and a Power Platform sandbox where you can add tools to an agent.
+
+You'll test a VeriProof rule with three requests. One passes, one lands on the rule boundary, and one has a missing value. To practice offline first, run the [local workshop](../workshops/copilot-studio/README.md) or [replay the protocol locally](../workshops/copilot-studio/README.md#replay-the-protocol-locally).
 
 ## Before you begin
 
+- Before connecting a VeriProof account or configuring credentials, save and reopen a blank standard Copilot Studio agent. In the saved draft, select **Tools → Add a tool** and check that the tool picker opens. If you see **Upgrade your license to start using tools**, pause setup even if the draft saved. Ask your Microsoft administrator to check your Copilot Studio license and maker permissions, then try opening the tool picker again.
 - Use a VeriProof organization and a Development application. If you need an organization, [start the free 60-day Developer evaluation](https://veriproof.app/start). The signup account already holds Developer and Governance Engineer. In the portal, select **Work as > Developer**, create a Development application, and copy its application ID. Use the Governance Engineer role for policy authoring and check that it is the connection's default role.
 - Use a Copilot Studio sandbox in which you can create an agent, add an MCP tool with user authentication, and open the test chat. Enable generative orchestration for MCP tool selection. Use fictional records and confirm the allowed application, users, and tools with your Administrator.
 
 ## Test a policy in your own agent
+
+Plan about 30 minutes after account setup. Allow about 15 minutes to connect and check access, then 15 minutes to test the draft.
 
 Enable these tools for the draft exercise.
 
@@ -48,7 +53,15 @@ To inspect a **runtime decision with a session record** from Copilot Studio, fol
 
 ## Check a protected write
 
-Use [the protected action guide](https://docs.veriproof.app/agent-integrations/copilot-studio-protected-actions/) to put the policy check in the service that owns the record. Ask your designated VeriProof contact for the signed reference bundle and the approved channel for obtaining its release certificate. Obtain sandbox credentials separately through your organization’s approved access process. Verify the signature, then [follow the deployment procedure](https://docs.veriproof.app/agent-integrations/copilot-studio-deployment/). Import the connector solution first and bind the dependent agent solution to the intended user connection.
+Plan a setup session with your administrator and developer. Reserve 30 minutes to verify the prepared cases.
+
+To request the signed Copilot Studio reference package, open **Help → Support requests → Request support** in the VeriProof customer portal. If you can't open a support request, use the public contact form. Ask for the managed record-update example and the separate approved channel for obtaining its release certificate. [Support instructions](https://docs.veriproof.app/customer-portal/support/#ask-for-help) · [Contact VeriProof](https://veriproof.app/contact/#contact-form)
+
+Use [the protected action guide](https://docs.veriproof.app/agent-integrations/copilot-studio-protected-actions/) to put the policy check in the service that owns the record. Obtain sandbox credentials through your organization’s approved access process. Verify the signature, then [follow the deployment procedure](https://docs.veriproof.app/agent-integrations/copilot-studio-deployment/). Import the connector solution first and bind the dependent agent solution to the intended user connection.
+
+In the standard agent, the **Conversation Start** topic sets `Global.VeriproofClientSessionId` to the formula `System.Conversation.Id`. The tool binds `client_session_id` to that global variable. Check that it resolves to the conversation ID before you submit. Use the ID to correlate evidence with the conversation.
+
+In the Submit tool's **Additional details**, set **Ask the end user before running** to **Yes** when available. If **Send specific response** is selected, fill in **Message to display** before saving. For example, enter “Submit this change for a policy check? If allowed, the app will update the record.” If the test returns `InvalidContent`, check that the message is filled in. [Microsoft tool settings](https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent)
 
 Record the current package and policy version, tested application, synthetic record reference, and observed results. Use separate test records for stopped and allowed requests.
 
