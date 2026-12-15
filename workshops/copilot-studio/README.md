@@ -55,7 +55,7 @@ If the tool fails to connect, check the Power Platform data policy and reconnect
 
 ### Try a draft-only policy assistant
 
-Use a separate agent and an authorized policy author account with access to the sandbox application. Follow the [sandbox draft exercise](https://github.com/RJRLABS/VeriProof/blob/main/guides/copilot-studio-sandbox.md#test-a-policy-in-your-own-agent) for the tool list and three test cases. Paste the [policy drafting instructions](agent-instructions.md#policy-drafting-assistant) and compare the tool results with the expected outcomes. Confirm a save only when you're ready to open the draft in **Policy workspace**. Leave approval and activation in that workspace.
+Use a separate agent and an authorized policy author account with access to the sandbox application. Follow the [sandbox draft exercise](https://github.com/RJRLABS/VeriProof/blob/v1.1.4/guides/copilot-studio-sandbox.md#test-a-policy-in-your-own-agent) for the tool list and three test cases. Paste the [policy drafting instructions](agent-instructions.md#policy-drafting-assistant) and compare the tool results with the expected outcomes. Confirm a save only when you're ready to open the draft in **Policy workspace**. Leave approval and activation in that workspace.
 
 ## Verify a protected write in an approved sandbox
 

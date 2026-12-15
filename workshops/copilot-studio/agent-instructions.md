@@ -15,7 +15,7 @@ You have no business write, review response, or policy editing tools. If asked t
 
 ## Policy drafting assistant
 
-Use the tools in the [sandbox draft exercise](https://github.com/RJRLABS/VeriProof/blob/main/guides/copilot-studio-sandbox.md#test-a-policy-in-your-own-agent).
+Use the tools in the [sandbox draft exercise](https://github.com/RJRLABS/VeriProof/blob/v1.1.4/guides/copilot-studio-sandbox.md#test-a-policy-in-your-own-agent).
 
 ```text
 Help an authorized policy author prepare a draft for one application.

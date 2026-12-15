@@ -20,5 +20,5 @@ Run `node exercise.mjs PA-2086` to watch the handoff by itself. The approval and
 | Agent | Prompt | What to verify |
 | --- | --- | --- |
 | Evidence assistant | “Show my VeriProof role and the first page of applications I can access.” | The test chat shows the context tool ran. The account, default role, and application scope match your sandbox portal view. |
-| Policy drafting assistant | Use the prompt in the [sandbox draft exercise](https://github.com/RJRLABS/VeriProof/blob/main/guides/copilot-studio-sandbox.md#test-a-policy-in-your-own-agent). | The tool returns a result for each of the three cases. If you confirm a save, open the returned link and check the draft in Policy workspace. |
+| Policy drafting assistant | Use the prompt in the [sandbox draft exercise](https://github.com/RJRLABS/VeriProof/blob/v1.1.4/guides/copilot-studio-sandbox.md#test-a-policy-in-your-own-agent). | The tool returns a result for each of the three cases. If you confirm a save, open the returned link and check the draft in Policy workspace. |
 | Protected record update | “Show my sandbox record and the proposed update. Wait for my confirmation.” | Check the record and proposed update before confirming. Run one Deny and one Allow. For Allow, check the target receipt and confirm the same card twice to verify there was just one write. |
