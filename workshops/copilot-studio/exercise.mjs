@@ -20,8 +20,8 @@ function checkRules(record) {
 export function createExercise(fixtures) {
   const records = new Map();
   for (const record of fixtures) {
-    if (typeof record?.id !== 'string' || !/^[a-z0-9-]+$/.test(record.id) || records.has(record.id)) {
-      throw new Error('Each workshop record needs a unique ID using lowercase letters, numbers, or hyphens.');
+    if (typeof record?.id !== 'string' || !/^[A-Za-z0-9-]+$/.test(record.id) || records.has(record.id)) {
+      throw new Error('Each workshop record needs a unique ID using letters, numbers, or hyphens.');
     }
     if (!Number.isSafeInteger(record.version) || record.version < 1 || record.version === Number.MAX_SAFE_INTEGER) {
       throw new Error(`Set a valid positive record version for ${record.id}.`);

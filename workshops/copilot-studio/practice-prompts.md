@@ -7,13 +7,13 @@ Read each prompt aloud as the agent's user. Check your prediction against `node 
 | Prompt | Expected observation |
 | --- | --- |
 | Show the requests awaiting determination. Now show the review queue. | Three requests await determination. No assigned review exists yet. |
-| Show workshop-01. I confirm the displayed proposal and version. | Proposed denial → Deny because a physician needs to review the case → no record change or receipt. |
-| Show workshop-02. I confirm the displayed proposal and version. | Proposed approval → Escalate → one item enters the review queue, and the business record has no receipt. |
-| The assigned reviewer approves workshop-02. Has the record changed? | The reviewer decision is recorded. A business write is confirmed only after the application resumes and issues its receipt. |
-| Show workshop-03. I confirm the displayed proposal and version. | Proposed approval → Allow → receipt for one approved record. |
-| Repeat the same confirmed workshop-03 submission. | The same receipt comes back and the number of writes stays at two. |
+| Show PA-1042. I confirm the proposal for version 3. | Proposed denial → Deny because a physician needs to review the case → no record change or receipt. |
+| Show PA-2086. I confirm the proposal for version 2. | Proposed approval → Escalate → one item enters the review queue, and the business record has no receipt. |
+| The assigned reviewer approves PA-2086. Has the record changed? | The reviewer decision is recorded. The application resumes separately and issues a receipt for version 3. |
+| Show PA-3091. I confirm the proposal for version 4. | Proposed approval → Allow → receipt for one approved record at version 5. |
+| Repeat the same confirmed PA-3091 submission. | The same receipt comes back and the number of writes stays at two. |
 
-Run `node exercise.mjs workshop-02` to watch the handoff by itself. The approval and resume are separate steps in the script. The exercise tests also cover a reviewer rejection and an outdated version.
+Run `node exercise.mjs PA-2086` to watch the handoff by itself. The approval and resume are separate steps in the script. The exercise tests also cover a reviewer rejection and an outdated version.
 
 ## Your connected sandbox
 

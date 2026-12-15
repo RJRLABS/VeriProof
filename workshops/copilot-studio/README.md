@@ -1,6 +1,6 @@
 # Copilot Studio workshop starter
 
-Trace three fictional prior authorization proposals through Deny, Escalate, and Allow. Then build a Copilot Studio agent in your own sandbox and check what its signed-in user can access.
+Replay the three fictional prior authorization proposals from Explore through Deny, Escalate, and Allow. The offline run follows the approval branch for the escalated request. Then build a Copilot Studio agent in your own sandbox and check what its signed-in user can access.
 
 ## Run the offline exercise
 
@@ -16,7 +16,7 @@ The exercise runs from local files with an in-memory application record and simu
 1. Read the [practice prompts](practice-prompts.md) before you run the script. Predict which proposal creates a review.
 2. Compare the opening counts. Three requests await a determination. The review queue starts empty because the rules haven't routed any proposal to a person.
 3. Check the output for each proposal. Look for a rule result, a reviewer decision if required, and a receipt from the application. The default run records two writes, including the one that happens after the application resumes.
-4. Open [cases.json](cases.json). Change `specialtyMatches` to `true` for `workshop-02`, then run `node exercise.mjs workshop-02`. Compare Allow with the original Escalate. Try changing the proposal to `pend` and check for Deny and zero writes. Restore the file to replay the original story.
+4. Open [cases.json](cases.json). Change `specialtyMatches` to `true` for `PA-2086`, then run `node exercise.mjs PA-2086`. Compare Allow with the original Escalate. The exercise accepts `approve` and `deny` as proposals. Set `proposedDecision` to the unsupported value `pend` and rerun the case. Check that it returns Deny and records zero writes. Restore the file to replay the original story.
 
 Every invocation starts with fresh records from `cases.json`. Tests use their own cases and stay runnable while you edit. If Node can't find the script, check that your terminal is in the extracted folder. The console output is a teaching trace. Use the connected and managed-package paths below to inspect real tool runs or collect qualification evidence.
 
