@@ -2,14 +2,17 @@
 
 VeriProof checks proposed AI agent actions against your organization's rules, routes exceptions to authorized reviewers, and records what the application reports doing. The local workshops use fictional records so you can follow those events without an account. Learn more at [VeriProof](https://veriproof.app/).
 
+Practice with the guided examples in [VeriProof Learn](https://learn.veriproof.app/learn/copilot-studio). When you're ready to build your own agent, use your organization's Copilot Studio license.
+
 | I want to… | Start here |
 | --- | --- |
-| Practice reviewing a proposed determination | Run the [Copilot Studio workshop](workshops/copilot-studio/README.md). Follow fictional prior authorization requests through policy, review, and the application record. |
+| Practice reviewing a proposed determination | Run the [offline Copilot Studio workshop](workshops/copilot-studio/README.md). Follow fictional prior authorization requests through policy, review, and the application record. Allow about 5 minutes after installing Node.js. |
 | Test an approved change and a replay | Run the [refund workshop](workshops/refund-approval/README.md). Change the policy and check how often the ledger records a payment. Prefer the browser? Open the [refund simulator](https://veriproof.app/simulators/refund-support/). |
 | Verify an evidence sample | Follow the [signed refund evidence exercise](evidence/README.md). Verify the files and reconcile the timeline with the ledger. |
-| Test a draft rule from Copilot Studio | Use [your own Copilot Studio agent](guides/copilot-studio-sandbox.md#test-a-policy-in-your-own-agent) to inspect the results returned by VeriProof's draft testing tools. |
-| Check a proposal with a Copilot Studio custom connector | Follow the [sandbox REST lab](guides/copilot-studio-rest-policy-lab.md) to match a runtime decision to its session. |
-| Record a runtime decision or evaluate an integration | Start with the [LangGraph tutorial](https://docs.veriproof.app/training/developer/govern-a-real-agent), the [Development Gateway checklist](guides/development-gateway.md), or the [Copilot Studio protected-write checklist](guides/copilot-studio-sandbox.md#check-a-protected-write). |
+| Test a draft rule from Copilot Studio | [Connect your agent over MCP and test a draft](guides/copilot-studio-sandbox.md#test-a-policy-in-your-own-agent). Allow about 30 minutes after account setup. |
+| Check a proposal with a Copilot Studio custom connector | Follow the [sandbox REST lab](guides/copilot-studio-rest-policy-lab.md). Plan 30 minutes to match the first decision to its session once the connector and sample session are ready. Schedule review setup separately. |
+| Verify a protected write from Copilot Studio | [Request the signed package and prepare a managed-solution test](guides/copilot-studio-sandbox.md#check-a-protected-write). Plan setup with your administrator and developer. Reserve 30 minutes to verify the prepared cases. |
+| Record a runtime decision or evaluate another integration | Start with the [LangGraph tutorial](https://docs.veriproof.app/training/developer/govern-a-real-agent) or the [Development Gateway checklist](guides/development-gateway.md). |
 | Find training for my role | Open the [Learning Center](https://learn.veriproof.app/learn) or read about [VeriProof Certification](https://learn.veriproof.app/certification). |
 
 ## Quick start
