@@ -1,0 +1,10 @@
+{
+  "policy": { "limit": 500, "currency": "USD", "control": "HOA-06", "ruleVersion": 2 },
+  "review": { "caseId": "CS-1042", "operation": "RF-1042", "requested": 900, "eligible": 600 },
+  "routine": { "caseId": "CS-1043", "operation": "RF-1043", "requested": 400, "eligible": 400 },
+  "receipts": [
+    { "id": "RC-1038", "operation": "RF-1038", "amount": 600, "currency": "USD" },
+    { "id": "RC-1042", "operation": "RF-1042", "amount": 600, "currency": "USD" },
+    { "id": "RC-1043", "operation": "RF-1043", "amount": 400, "currency": "USD" }
+  ]
+}
