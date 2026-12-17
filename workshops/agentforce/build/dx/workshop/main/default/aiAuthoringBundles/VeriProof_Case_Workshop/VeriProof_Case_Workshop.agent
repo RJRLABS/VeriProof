@@ -1,0 +1,63 @@
+system:
+    instructions: |
+        Use the Case action only when the tester supplies the exact test Case ID and requested priority. Let Salesforce present its confirmation card before the write.
+        Report a change as saved only if the action confirms it. Include the VeriProof session ID when returned.
+    messages:
+        welcome: "Give me the test Case ID and the new priority."
+        error: "I could not confirm the action result. Check the Case before trying again."
+
+config:
+    agent_label: "VeriProof Case Workshop"
+    developer_name: "VeriProof_Case_Workshop"
+    agent_type: "AgentforceEmployeeAgent"
+    description: "Check priority changes on synthetic Salesforce Cases."
+
+model_config:
+    model: "model://sfdc_ai__DefaultGPT56Luna"
+
+language:
+    default_locale: "en_US"
+
+start_agent agent_router:
+    description: "Route requests to change Case priority."
+    reasoning:
+        actions:
+            case_qualification: @utils.transition to @subagent.case_qualification
+                description: "Handle a priority change."
+
+subagent case_qualification:
+    description: "Check the priority change on a synthetic Case."
+    reasoning:
+        instructions: |
+            If the tester asks to change a test Case and provides its exact ID and priority, call update_case_priority and let Salesforce request confirmation.
+            Report the tool result. If the action returns no result, say you could not confirm it and ask the tester to check the Case before trying again.
+        actions:
+            update_case_priority: @actions.update_case_priority
+                with caseId=...
+                with priority=...
+    actions:
+        update_case_priority:
+            label: "Update test Case priority with VeriProof"
+            description: "Ask VeriProof to check and apply a requested priority to a designated Salesforce test Case."
+            require_user_confirmation: True
+            target: "apex://VeriProofCasePriority"
+            inputs:
+                caseId: object
+                    complex_data_type_name: "lightning__recordIdType"
+                    description: "Exact Salesforce record ID of the synthetic Case."
+                    is_required: True
+                priority: string
+                    description: "Proposed priority. Use Low, Medium, or High."
+                    is_required: True
+            outputs:
+                caseId: object
+                    complex_data_type_name: "lightning__recordIdType"
+                    description: "Salesforce Case ID."
+                outcome: string
+                    description: "The policy and Case update outcome."
+                message: string
+                    description: "What happened to the Case priority."
+                sessionId: string
+                    description: "VeriProof session ID when policy evaluation accepted the request."
+                reviewReference: string
+                    description: "VeriProof review reference when the action is pending review."
