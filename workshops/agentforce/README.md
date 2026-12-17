@@ -36,3 +36,7 @@ Run one command at a time. Each starts a fresh case.
 If a receipt is delayed, look up the original operation. Sending a new refund could pay twice. The [decision logic](transitions.mjs) returns the same receipt when you look it up again.
 
 If npm can’t find the script, check that you opened the repository root. From this workshop folder you can also run `node exercise.mjs` or `node exercise.mjs pending`.
+
+## Try a live Salesforce action
+
+The [Case starter](build/README.md) takes you into your own Salesforce test org. Ask Agentforce to change a Case priority and compare the VeriProof decision with the value Salesforce saved.
