@@ -1,0 +1,18 @@
+{
+  "packageDirectories": [
+    {
+      "path": "force-app",
+      "default": true
+    },
+    {
+      "path": "dev-config",
+      "default": false
+    },
+    {
+      "path": "workshop",
+      "default": false
+    }
+  ],
+  "namespace": "",
+  "sourceApiVersion": "66.0"
+}
