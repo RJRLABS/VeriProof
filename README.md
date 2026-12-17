@@ -2,10 +2,11 @@
 
 VeriProof checks proposed AI agent actions against your organization's rules, routes exceptions to authorized reviewers, and records what the application reports doing. The local workshops use fictional records so you can follow those events without an account. Learn more at [VeriProof](https://veriproof.app/).
 
-Practice with the guided examples in [VeriProof Learn](https://learn.veriproof.app/learn/copilot-studio). When you're ready to build your own agent, use your organization's Copilot Studio license.
+Practice in your browser with [Salesforce Agentforce](https://learn.veriproof.app/learn/agentforce) or [Microsoft Copilot Studio](https://learn.veriproof.app/learn/copilot-studio).
 
 | I want to… | Start here |
 | --- | --- |
+| Trace an Agentforce refund | Run the [offline Agentforce workshop](workshops/agentforce/README.md). Match a $600 approval to the processor receipt before you reply to the customer. |
 | Practice reviewing a proposed determination | Run the [offline Copilot Studio workshop](workshops/copilot-studio/README.md). Follow fictional prior authorization requests through policy, review, and the application record. Allow about 5 minutes after installing Node.js. |
 | Test an approved change and a replay | Run the [refund workshop](workshops/refund-approval/README.md). Change the policy and check how often the ledger records a payment. Prefer the browser? Open the [refund simulator](https://veriproof.app/simulators/refund-support/). |
 | Verify an evidence sample | Follow the [signed refund evidence exercise](evidence/README.md). Verify the files and reconcile the timeline with the ledger. |
@@ -25,18 +26,19 @@ Download or clone this repository once to get both the offline Copilot Studio wo
 4. Run the command for the workshop you chose.
 
 ```sh
+npm run workshop:agentforce
 npm run workshop:copilot-studio
 npm run workshop
 ```
 
-Each run starts with fresh fictional records. The default refund run records two simulated payments. Its signed snapshot is included in the checkout.
+Each run starts with fresh fictional records. `npm run workshop` records two simulated payments. Its signed snapshot is included in the checkout.
 
 ```sh
 npm run verify:evidence
 npm test
 ```
 
-The first command checks the signed refund files. The second runs the tests for both workshops and the evidence verifier.
+The first command checks the signed refund files. The second runs the tests for the workshops and the evidence verifier.
 
 See [support](SUPPORT.md) for workshop issues and customer support, or [contribute a fix](CONTRIBUTING.md).
 

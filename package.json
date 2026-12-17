@@ -1,16 +1,17 @@
 {
   "name": "veriproof-customer-workshop",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "description": "Workshops and examples for VeriProof policy checks, human review, and verifiable records.",
   "homepage": "https://veriproof.app/",
   "repository": { "type": "git", "url": "https://github.com/RJRLABS/VeriProof.git" },
-  "keywords": ["veriproof", "copilot-studio", "mcp", "ai-governance", "human-review", "evidence"],
+  "keywords": ["veriproof", "copilot-studio", "agentforce", "mcp", "ai-governance", "human-review", "evidence"],
   "private": true,
   "type": "module",
   "license": "MIT",
   "engines": { "node": ">=22" },
   "scripts": {
     "workshop": "node workshops/refund-approval/run.mjs",
+    "workshop:agentforce": "node workshops/agentforce/exercise.mjs",
     "workshop:copilot-studio": "node workshops/copilot-studio/exercise.mjs",
     "verify:evidence": "node evidence/verify.mjs",
     "test": "node --test"
