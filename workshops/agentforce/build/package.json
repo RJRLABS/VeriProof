@@ -1,0 +1,8 @@
+{
+  "name": "veriproof-case-workshop",
+  "version": "1.1.6",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test check.mjs" },
+  "dependencies": { "jose": "6.2.10" }
+}
