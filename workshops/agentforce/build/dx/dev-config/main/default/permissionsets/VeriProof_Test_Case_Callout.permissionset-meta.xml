@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <externalCredentialPrincipalAccesses>
+        <enabled>true</enabled>
+        <externalCredentialPrincipal>VeriProof_Case_Policy_External-CasePilot</externalCredentialPrincipal>
+    </externalCredentialPrincipalAccesses>
+    <label>VeriProof test Case policy callout</label>
+</PermissionSet>
