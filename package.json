@@ -1,6 +1,6 @@
 {
   "name": "veriproof-customer-workshop",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "description": "Workshops and examples for VeriProof policy checks, human review, and verifiable records.",
   "homepage": "https://veriproof.app/",
   "repository": { "type": "git", "url": "https://github.com/RJRLABS/VeriProof.git" },

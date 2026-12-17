@@ -7,6 +7,7 @@ Practice in your browser with [Salesforce Agentforce](https://learn.veriproof.ap
 | I want to… | Start here |
 | --- | --- |
 | Trace an Agentforce refund | Run the [offline Agentforce workshop](workshops/agentforce/README.md). Match a $600 approval to the processor receipt before you reply to the customer. |
+| Build an Agentforce action in my own org | Use the [Salesforce Case starter](workshops/agentforce/build/README.md) to check a priority change and verify the saved record. |
 | Practice reviewing a proposed determination | Run the [offline Copilot Studio workshop](workshops/copilot-studio/README.md). Follow fictional prior authorization requests through policy, review, and the application record. Allow about 5 minutes after installing Node.js. |
 | Test an approved change and a replay | Run the [refund workshop](workshops/refund-approval/README.md). Change the policy and check how often the ledger records a payment. Prefer the browser? Open the [refund simulator](https://veriproof.app/simulators/refund-support/). |
 | Verify an evidence sample | Follow the [signed refund evidence exercise](evidence/README.md). Verify the files and reconcile the timeline with the ledger. |
