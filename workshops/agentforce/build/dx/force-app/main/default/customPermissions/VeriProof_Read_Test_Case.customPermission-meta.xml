@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Read the number and priority of a designated synthetic test Case.</description>
+    <isLicensed>false</isLicensed>
+    <label>Read a VeriProof test Case</label>
+</CustomPermission>
