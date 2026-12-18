@@ -1,0 +1,7 @@
+{
+  "name": "cancel-order",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node --experimental-strip-types cancel.ts" },
+  "dependencies": { "@veriproof/sdk-core": "1.2.1" }
+}
