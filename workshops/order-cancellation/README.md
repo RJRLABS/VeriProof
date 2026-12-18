@@ -39,6 +39,8 @@ Compare the two blocked cases. With `not_started`, the function never ran. With 
 
 Use a test app that checks `order.cancel` and accepts the numeric field `refund_amount` in dollars. Set `VERIPROOF_API_KEY` through your local secret manager. If the portal lists a custom ingest address, set `VERIPROOF_ENDPOINT` too. Keep credentials out of source files and command arguments.
 
+For a development server on your computer, set `VERIPROOF_ENDPOINT` to its local ingest URL. If it uses HTTP, also set `VERIPROOF_ALLOW_LOOPBACK_HTTP=true` for this terminal session. Use HTTPS for remote servers.
+
 Run **one** command from the same folder. This sends one fictional request to your app and can create a session in your tenant. Your app’s rules replace the five local decisions.
 
 | Language | Connected run |
