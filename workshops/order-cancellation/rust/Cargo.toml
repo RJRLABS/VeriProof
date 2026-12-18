@@ -1,0 +1,10 @@
+[package]
+name = "cancel-order"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+veriproof-sdk = { version = "=1.2.1", registry = "veriproof" }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt"] }
