@@ -1,4 +1,5 @@
 import asyncio
+import os
 import sys
 
 from veriproof_sdk import Veriproof
@@ -25,7 +26,9 @@ async def cancel(vp):
 
 async def main():
     if sys.argv[1:] == ["--live"]:
-        vp = Veriproof.from_env()
+        vp = Veriproof.from_env(
+            allow_loopback_http=os.getenv("VERIPROOF_ALLOW_LOOPBACK_HTTP") == "true"
+        )
         try:
             await cancel(vp)
         finally:
