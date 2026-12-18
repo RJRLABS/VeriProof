@@ -1,8 +1,19 @@
 # VeriProof workshops
 
-VeriProof checks proposed AI agent actions against your organization's rules, routes exceptions to authorized reviewers, and records what the application reports doing. The local workshops use fictional records so you can follow those events without an account. Learn more at [VeriProof](https://veriproof.app/).
+Start with a single action. Run it, change the rule, and see what your agent can do. The examples use fictional orders, payments and service requests.
 
-Practice in your browser with [Salesforce Agentforce](https://learn.veriproof.app/learn/agentforce) or [Microsoft Copilot Studio](https://learn.veriproof.app/learn/copilot-studio).
+## Try the SDK in your language
+
+[Cancel order A17](workshops/order-cancellation/README.md) in Python, TypeScript, C#, Java, Go or Rust. Follow a $120 refund through five decisions. Find out why two blocked requests can need very different next steps.
+
+Use the [Developer path](https://learn.veriproof.app/learn/developer) to try it in your browser. With the SDK installed, run the code locally or connect it to your own VeriProof test application.
+
+## Connect an agent
+
+* **[Salesforce Agentforce](https://learn.veriproof.app/learn/agentforce)**. A delivery is late. Use the [Case starter](workshops/agentforce/build/README.md) to let the agent raise priority to Medium and reserve High for a specialist. Check which priority Salesforce saved.
+* **[Microsoft Copilot Studio](https://learn.veriproof.app/learn/copilot-studio)**. Try a corrected invoice, then [set up the connector](guides/copilot-studio-rest-policy-lab.md) in your own environment. Check that only the higher amount goes to review.
+
+## More ways to practice
 
 | I want to… | Start here |
 | --- | --- |
@@ -17,7 +28,7 @@ Practice in your browser with [Salesforce Agentforce](https://learn.veriproof.ap
 | Record a runtime decision or evaluate another integration | Start with the [LangGraph tutorial](https://docs.veriproof.app/training/developer/govern-a-real-agent) or the [Development Gateway checklist](guides/development-gateway.md). |
 | Find training for my role | Open the [Learning Center](https://learn.veriproof.app/learn) or read about [VeriProof Certification](https://learn.veriproof.app/certification). |
 
-## Quick start
+## Run the Node.js workshops
 
 Download or clone this repository once to get both the offline Copilot Studio workshop and the files for the REST lab. If you started with the Learning Center's starter ZIP, use the full repository for the REST lab. The connector definition, connection settings, and request helper are in `guides/`.
 
@@ -39,7 +50,7 @@ npm run verify:evidence
 npm test
 ```
 
-The first command checks the signed refund files. The second runs the tests for the workshops and the evidence verifier.
+The first command checks the signed refund files. The second tests the Node.js workshops and the evidence verifier. Each SDK example checks its own results when it runs.
 
 See [support](SUPPORT.md) for workshop issues and customer support, or [contribute a fix](CONTRIBUTING.md).
 

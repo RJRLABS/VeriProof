@@ -1,0 +1,11 @@
+# Local tools and build output
+.venv/
+__pycache__/
+bin/
+obj/
+target/
+.npmrc
+.cargo/
+NuGet.Config
+settings.xml
+*.user
