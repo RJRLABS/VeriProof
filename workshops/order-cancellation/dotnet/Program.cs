@@ -21,7 +21,10 @@ static async Task<(GovernedStatus, int)> Cancel(Veriproof.Sdk.Core.Veriproof vp)
 
 if (args is ["--live"])
 {
-    await using var vp = Veriproof.Sdk.Core.Veriproof.FromEnvironment();
+    await using var vp = Veriproof.Sdk.Core.Veriproof.FromEnvironment(new VeriproofOptions
+    {
+        AllowLoopbackHttp = Environment.GetEnvironmentVariable("VERIPROOF_ALLOW_LOOPBACK_HTTP") == "true"
+    });
     await Cancel(vp);
     return;
 }
