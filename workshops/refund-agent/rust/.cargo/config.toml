@@ -1,0 +1,2 @@
+[registries.veriproof]
+index = "sparse+https://gitlab.com/api/v4/projects/84586136/packages/generic/veriproof-rust-crates-1.2.1/1.2.1/index/"
