@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+**/target/
+**/node_modules/
+**/.venv/
+**/__pycache__/
+*.whl
+go/refund-agent
+go/refund-agent.exe

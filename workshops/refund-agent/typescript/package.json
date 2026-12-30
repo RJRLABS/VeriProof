@@ -1,0 +1,7 @@
+{
+  "name": "refund-agent",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node --experimental-strip-types refund_agent.ts" },
+  "dependencies": { "@veriproof/sdk-core": "1.2.1" }
+}
